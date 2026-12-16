@@ -8,18 +8,18 @@
 
 import Foundation
 
-public protocol Network {
+package protocol Network {
     func send<T: Request>(_ request: T, completion: @escaping (Result<Output<T.Response>, NetworkError>) -> Void)
 }
 
-public final class DefaultNetwork: Network {
+package final class DefaultNetwork: Network {
     private let session: URLSessionProtocol
 
-    public init(session: URLSessionProtocol = URLSession.shared) {
+    package init(session: URLSessionProtocol = URLSession.shared) {
         self.session = session
     }
 
-    public func send<T: Request>(_ request: T, completion: @escaping (Result<Output<T.Response>, NetworkError>) -> Void) {
+    package func send<T: Request>(_ request: T, completion: @escaping (Result<Output<T.Response>, NetworkError>) -> Void) {
         let mainThreadCompletion: (Result<Output<T.Response>, NetworkError>) -> Void = { result in
             DispatchQueue.main.async {
                 completion(result)
@@ -42,7 +42,10 @@ public final class DefaultNetwork: Network {
                 return mainThreadCompletion(.failure(.invalidResponse))
             }
 
-            guard let decodedData = try? JSONDecoder().decode(T.Response.self, from: data) else {
+            // 본문 없이 상태 코드로만 결과를 알리는 API가 있어 빈 응답을 빈 JSON 객체로 본다.
+            let body = data.isEmpty ? Data("{}".utf8) : data
+
+            guard let decodedData = try? JSONDecoder().decode(T.Response.self, from: body) else {
                 return mainThreadCompletion(.failure(.decodingFailed(data: data, to: T.Response.self)))
             }
 

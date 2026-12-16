@@ -9,11 +9,18 @@
 import NidCore
 import UIKit
 
-struct AppLoginProcess: LoginProcess {
+struct AppLoginProcess: AuthorizationContext {
     let clientID: String
-    let clientSecret: String
-    let urlScheme: String
+    let callbackMethod: CallbackMethod
     let appName: String
     let authType: AuthType
+    let pkce: PKCE
+    let scopes: Set<NidScope>
+    let nonce: LoginNonce
+    let state: String
     weak var presentingViewController: UIViewController?
+
+    var urlScheme: String { callbackMethod.urlScheme }
+
+    var redirectURI: String { callbackMethod.redirectURI }
 }

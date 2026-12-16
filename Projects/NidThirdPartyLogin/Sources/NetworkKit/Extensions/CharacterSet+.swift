@@ -9,7 +9,7 @@
 import Foundation
 
 extension CharacterSet {
-    public static func allowedCharacterSet() -> CharacterSet {
+    package static func allowedCharacterSet() -> CharacterSet {
         var allowedCharacterSet = CharacterSet.urlQueryAllowed
         allowedCharacterSet.remove(charactersIn: "&+?=")
         return allowedCharacterSet

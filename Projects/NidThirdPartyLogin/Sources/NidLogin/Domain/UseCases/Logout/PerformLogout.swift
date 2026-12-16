@@ -8,7 +8,7 @@
 
 import NidCore
 
-public final class PerformLogout {
+package final class PerformLogout {
 
     private let tokenRepository: TokenRepository
 
@@ -16,7 +16,7 @@ public final class PerformLogout {
         self.tokenRepository = tokenRepository
     }
 
-    public func execute(clientId: String) {
+    package func execute(clientId: String) {
         do {
             try tokenRepository.removeToken(forKey: clientId)
         } catch {

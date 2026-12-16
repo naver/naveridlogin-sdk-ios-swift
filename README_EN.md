@@ -35,28 +35,8 @@ https://github.com/naver/naveridlogin-sdk-ios-swift
 
 ### CocoaPods
 
-1. Edit your `Podfile`
-
-```Swift
-# Podfile
-use_frameworks!
-
-target 'YOUR_APP_TARGET' do
-	pod 'NidThirdPartyLogin'
-end
-```
-
-Replace `YOUR_APP_TARGET` with the target that depends on the SDK.
-
-2. Install the library
-
-Run the command below to install the libraries listed in your `Podfile`.
-
-```shell
-$ pod install
-```
-
-3. Open the generated `xcworkspace` file and run the project
+Following the end of the CocoaPods service, CocoaPods is no longer supported as of v6.0.0.
+For v6.0.0 and later, install the SDK with Swift Package Manager.
 
 
 

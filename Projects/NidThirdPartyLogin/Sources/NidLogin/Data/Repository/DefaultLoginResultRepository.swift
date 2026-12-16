@@ -21,14 +21,16 @@ final class DefaultLoginResultRepository: LoginResultRepository {
 
     func requestAccessToken(
         clientId: String,
-        clientSecret: String,
         authCode: String,
+        codeVerifier: String,
+        redirectURI: String,
         callback: @escaping (Result<LoginResult, NidError>) -> Void
     ) {
         let request = IssueAccessTokenRequest(
             clientId: clientId,
-            clientSecret: clientSecret,
             authCode: authCode,
+            codeVerifier: codeVerifier,
+            redirectURI: redirectURI,
             userAgent: systemInfo.userAgent()
         )
 
@@ -50,62 +52,35 @@ final class DefaultLoginResultRepository: LoginResultRepository {
         })
     }
 
-    func updateAccessToken(
-        clientId: String,
-        clientSecret: String,
-        refreshToken: RefreshToken,
-        callback: @escaping (Result<LoginResult, NidError>) -> Void
-    ) {
-        let request = UpdateAccessTokenRequest(
-            clientId: clientId,
-            clientSecret: clientSecret,
-            refreshToken: refreshToken.tokenString,
-            userAgent: systemInfo.userAgent()
-        )
-
-        network.send(request, completion: { [weak self] result in
-            guard let self else { return }
-            switch result {
-            case .success(let output):
-                do {
-                    let successResponse = try self.toSuccessResponse(response: output.response)
-                    callback(.success(successResponse.toDomain(refreshToken: refreshToken)))
-                } catch let error as NidError {
-                    callback(.failure(error))
-                } catch {
-                    callback(.failure(.serverError(.networkError(error))))
-                }
-            case .failure(let error):
-                callback(.failure(.serverError(.networkError(error))))
-            }
-        })
-    }
-
     func revokeOAuthConnection(
         clientId: String,
-        clientSecret: String,
         accessToken: String,
-        callback: @escaping (Result<String, NidError>) -> Void
+        callback: @escaping (Result<Void, NidError>) -> Void
     ) {
-        let request = DeleteAccessTokenRequest(
+        let request = RevokeTokenRequest(
             clientId: clientId,
-            clientSecret: clientSecret,
-            accessToken: accessToken,
+            token: accessToken,
             userAgent: systemInfo.userAgent()
         )
 
-        network.send(request, completion: { [weak self] result in
-            guard let self else { return }
+        network.send(request, completion: { result in
             switch result {
             case .success(let output):
-                do {
-                    let successResponse = try self.toSuccessResponse(response: output.response)
-                    callback(.success((successResponse.accessToken)))
-                } catch let error as NidError {
-                    callback(.failure(error))
-                } catch {
-                    callback(.failure(.serverError(.networkError(error))))
+                guard output.statusCode != 200 else {
+                    callback(.success(()))
+                    return
                 }
+
+                guard let failureResponse = output.response.failureResponse else {
+                    NidLogger.log("Token revocation failed with status code \(output.statusCode)", level: .error)
+                    callback(.failure(.serverError(.invalidResponseFormat)))
+                    return
+                }
+
+                callback(.failure(.serverError(.authError(
+                    errorCode: failureResponse.errorCode,
+                    errorDescription: failureResponse.description
+                ))))
             case .failure(let error):
                 callback(.failure(.serverError(.networkError(error))))
             }

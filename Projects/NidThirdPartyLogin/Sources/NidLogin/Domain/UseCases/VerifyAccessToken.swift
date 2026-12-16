@@ -9,14 +9,14 @@
 import Foundation
 import NidCore
 
-public final class VerifyAccessToken {
+package final class VerifyAccessToken {
     let accessTokenVerificationRepository: AccessTokenVerificationRepository
 
-    public init(accessTokenVerificationRepository: AccessTokenVerificationRepository) {
+    package init(accessTokenVerificationRepository: AccessTokenVerificationRepository) {
         self.accessTokenVerificationRepository = accessTokenVerificationRepository
     }
 
-    public func execute(accessToken: String, callback: @escaping (Result<Bool, NidError>) -> Void) {
+    package func execute(accessToken: String, callback: @escaping (Result<Bool, NidError>) -> Void) {
         accessTokenVerificationRepository.verify(accessToken, callback: callback)
     }
 }

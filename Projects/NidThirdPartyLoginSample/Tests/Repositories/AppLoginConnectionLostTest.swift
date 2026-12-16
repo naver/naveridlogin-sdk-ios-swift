@@ -18,9 +18,12 @@ import UIKit
 private struct StubAppAuthCodeRepository: AppAuthorizationCodeRepository {
     func requestAuthCode(
         clientId: String,
-        clientSecret: String,
-        urlScheme: String,
+        callbackMethod: CallbackMethod,
         appName: String,
+        codeChallenge: String,
+        scope: String,
+        nonce: String?,
+        state: String,
         authType: AuthType,
         presentingViewController: UIViewController?,
         callback: @escaping (NidError) -> Void
@@ -29,9 +32,7 @@ private struct StubAppAuthCodeRepository: AppAuthorizationCodeRepository {
 
 private struct StubTokenRepository: TokenRepository {
     func accessToken(for: String) -> AccessToken? { nil }
-    func refreshToken(for: String) -> RefreshToken? { nil }
     func updateAccessToken(forKey: String, _ accessToken: AccessToken) throws {}
-    func updateRefreshToken(forKey: String, _ refreshToken: RefreshToken) throws {}
     func removeToken(forKey: String) throws {}
 }
 
@@ -46,34 +47,22 @@ private final class SequencedLoginResultRepository: LoginResultRepository {
 
     func requestAccessToken(
         clientId: String,
-        clientSecret: String,
         authCode: String,
+        codeVerifier: String,
+        redirectURI: String,
         callback: @escaping (Result<LoginResult, NidError>) -> Void
     ) {
         callCount += 1
         guard callCount > 1 else {
             return callback(.failure(firstFailure))
         }
-        callback(.success(
-            LoginResult(
-                accessToken: AccessToken(expiresIn: 3600, tokenString: "at"),
-                refreshToken: RefreshToken(tokenString: "rt")
-            )
-        ))
+        callback(.success(LoginResult(accessToken: AccessToken(expiresIn: 3600, tokenString: "at"), idToken: nil)))
     }
-
-    func updateAccessToken(
-        clientId: String,
-        clientSecret: String,
-        refreshToken: RefreshToken,
-        callback: @escaping (Result<LoginResult, NidError>) -> Void
-    ) {}
 
     func revokeOAuthConnection(
         clientId: String,
-        clientSecret: String,
         accessToken: String,
-        callback: @escaping (Result<String, NidError>) -> Void
+        callback: @escaping (Result<Void, NidError>) -> Void
     ) {}
 }
 
@@ -91,24 +80,27 @@ struct AppLoginConnectionLostTest {
 
     /// 네이버앱이 넘겨준 콜백 URL 을 흉내낸다.
     private static var incomingURL: URL {
-        URL(string: "\(urlScheme)://\(Constant.naverAppIncomingURLPage)?authCode=authCode")!
+        URL(string: "\(urlScheme)://\(Constant.naverAppIncomingURLPage)?authCode=authCode&state=\(FixedStateGenerator.value)")!
     }
 
     private func login(firstFailure: NidError) async -> (succeeded: Bool, attempts: Int) {
         let loginResultRepository = SequencedLoginResultRepository(firstFailure: firstFailure)
         let performAppLogin = PerformAppLogin(
             authorizationCodeRepository: StubAppAuthCodeRepository(),
-            loginResultRepository: loginResultRepository,
-            tokenRepository: StubTokenRepository()
+            issueAccessToken: IssueAccessToken(loginResultRepository: loginResultRepository, tokenRepository: StubTokenRepository()),
+            pkceGenerator: DefaultPKCEGenerator(),
+            nonceGenerator: DefaultNonceGenerator(),
+            stateGenerator: FixedStateGenerator()
         )
 
         let succeeded: Bool = await withCheckedContinuation { continuation in
             _ = performAppLogin.createAndExecuteProcess(
                 requestValue: LoginRequestValue(
                     clientId: "clientId",
-                    clientSecret: "clientSecret",
-                    urlScheme: Self.urlScheme,
-                    appName: "appName"
+                    callbackMethod: .urlScheme(Self.urlScheme),
+                    appName: "appName",
+                    scopes: [.profile],
+                    nonce: nil
                 ),
                 callback: { continuation.resume(returning: (try? $0.get()) != nil) }
             )

@@ -9,19 +9,19 @@
 import Foundation
 import Security
 
-public final class KeychainStorage: PersistentStorage {
+package final class KeychainStorage: PersistentStorage {
     // MARK: - Properties
     private let baseOptions: KeychainOptions
 
     // MARK: - Initializer
-    public init(serviceName: String) {
+    package init(serviceName: String) {
         self.baseOptions = .defaultOptions(serviceName: serviceName)
     }
 
     // MARK: - Set
     /// 데이터가 이미 존재하면 업데이트하고, 없으면 추가
     ///
-    public func set<T: StorableItem>(_ value: T, forKey key: String) throws {
+    package func set<T: StorableItem>(_ value: T, forKey key: String) throws {
         let data = try value.toData()
 
         let query = baseOptions
@@ -63,7 +63,7 @@ public final class KeychainStorage: PersistentStorage {
     }
 
     // MARK: - Load
-    public func load<T: StorableItem>(key: String) throws -> T? {
+    package func load<T: StorableItem>(key: String) throws -> T? {
         let query = baseOptions
             .extending(.account, value: key)
             .extending(key: kSecReturnAttributes, value: true)
@@ -90,7 +90,7 @@ public final class KeychainStorage: PersistentStorage {
     }
 
     // MARK: - Remove
-    public func remove(key: String) throws {
+    package func remove(key: String) throws {
         let query = baseOptions
             .extending(.account, value: key)
 

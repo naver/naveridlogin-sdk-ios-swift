@@ -6,4 +6,4 @@
 //  Apache-2.0
 //
 
-public protocol LoginProcess {}
+package protocol LoginProcess {}

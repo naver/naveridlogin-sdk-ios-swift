@@ -12,9 +12,12 @@ import UIKit
 protocol AppAuthorizationCodeRepository {
     func requestAuthCode(
         clientId: String,
-        clientSecret: String,
-        urlScheme: String,
+        callbackMethod: CallbackMethod,
         appName: String,
+        codeChallenge: String,
+        scope: String,
+        nonce: String?,
+        state: String,
         authType: AuthType,
         presentingViewController: UIViewController?,
         callback: @escaping (NidError) -> Void

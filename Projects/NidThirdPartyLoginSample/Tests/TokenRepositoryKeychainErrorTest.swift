@@ -9,7 +9,7 @@
 import Testing
 @testable import NidLogin
 import Foundation
-import NidCore
+@testable import NidCore
 
 final class FakeKeychainStorage: PersistentStorage {
     enum State {
@@ -58,7 +58,8 @@ struct TokenRepositoryKeychainErrorTest {
             secondaryStorage: memoryStorage
         )
         let repo = DefaultTokenRepository(
-            dataSource: defaultStorage
+            dataSource: defaultStorage,
+            userStateRepository: InMemoryUserStateRepository()
         )
 
         let accessToken = AccessToken(expiresIn: 100, tokenString: "fakeAccessTokenString")
@@ -81,7 +82,8 @@ struct TokenRepositoryKeychainErrorTest {
             secondaryStorage: memoryStorage
         )
         let repo = DefaultTokenRepository(
-            dataSource: defaultStorage
+            dataSource: defaultStorage,
+            userStateRepository: InMemoryUserStateRepository()
         )
         #expect(defaultStorage.currentDataSource == .primary)
         repo.removeToken(forKey: clientIdKey)

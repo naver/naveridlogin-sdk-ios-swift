@@ -9,18 +9,14 @@
 import Foundation
 import NidCore
 
-public final class FetchToken {
+package final class FetchToken {
     private let tokenRepository: TokenRepository
 
-    public init(tokenRepository: TokenRepository) {
+    package init(tokenRepository: TokenRepository) {
         self.tokenRepository = tokenRepository
     }
 
-    public func accessToken(clientId: String) -> AccessToken? {
+    package func accessToken(clientId: String) -> AccessToken? {
         return tokenRepository.accessToken(for: clientId)
-    }
-
-    public func refreshToken(clientId: String) -> RefreshToken? {
-        return tokenRepository.refreshToken(for: clientId)
     }
 }

@@ -12,9 +12,11 @@ import UIKit
 protocol WebAuthorizationCodeRepository {
     func requestAuthCode(
         clientId: String,
-        clientSecret: String,
         urlScheme: String,
         state: String,
+        codeChallenge: String,
+        scope: String,
+        nonce: String?,
         authType: AuthType,
         presentingViewController: UIViewController?,
         callback: @escaping (Result<(authCode: String, state: String), NidError>) -> Void

@@ -47,9 +47,11 @@ struct WebAuthCodeRepositoryTest {
         await withCheckedContinuation { continuation in
             authCodeRepo.requestAuthCode(
                 clientId: "abcd",
-                clientSecret: "abcd",
                 urlScheme: "myapp://",
                 state: "randomstate",
+                codeChallenge: "codeChallenge",
+                scope: "profile",
+                nonce: nil,
                 authType: .default,
                 presentingViewController: nil,
                 callback: { result in
@@ -69,9 +71,11 @@ struct WebAuthCodeRepositoryTest {
         await withCheckedContinuation { continuation in
             authCodeRepo.requestAuthCode(
                 clientId: "abcd",
-                clientSecret: "abcd",
                 urlScheme: "myapp://",
                 state: "randomstate",
+                codeChallenge: "codeChallenge",
+                scope: "profile",
+                nonce: nil,
                 authType: .default,
                 presentingViewController: nil,
                 callback: { result in
@@ -99,9 +103,11 @@ struct WebAuthCodeRepositoryTest {
         await withCheckedContinuation { continuation in
             authCodeRepo.requestAuthCode(
                 clientId: "abcd",
-                clientSecret: "abcd",
                 urlScheme: "myapp://",
                 state: expectedState,
+                codeChallenge: "codeChallenge",
+                scope: "profile",
+                nonce: nil,
                 authType: .reprompt,
                 presentingViewController: nil,
                 callback: { result in
@@ -121,9 +127,11 @@ struct WebAuthCodeRepositoryTest {
         await withCheckedContinuation { continuation in
             authCodeRepo.requestAuthCode(
                 clientId: "abcd",
-                clientSecret: "abcd",
                 urlScheme: "myapp://",
                 state: "",
+                codeChallenge: "codeChallenge",
+                scope: "profile",
+                nonce: nil,
                 authType: .reprompt,
                 presentingViewController: nil,
                 callback: { result in
@@ -148,9 +156,11 @@ struct WebAuthCodeRepositoryTest {
         await withCheckedContinuation { continuation in
             authCodeRepo.requestAuthCode(
                 clientId: "abcd",
-                clientSecret: "abcd",
                 urlScheme: "myapp://",
                 state: "abcde",
+                codeChallenge: "codeChallenge",
+                scope: "profile",
+                nonce: nil,
                 authType: .reauthenticate,
                 presentingViewController: nil,
                 callback: { result in
@@ -178,9 +188,11 @@ struct WebAuthCodeRepositoryTest {
         await withCheckedContinuation { continuation in
             authCodeRepo.requestAuthCode(
                 clientId: "abcd",
-                clientSecret: "abcd",
                 urlScheme: "myapp://",
                 state: "randomstate",
+                codeChallenge: "codeChallenge",
+                scope: "profile",
+                nonce: nil,
                 authType: .default,
                 presentingViewController: detachedViewController,
                 callback: { result in
@@ -206,9 +218,11 @@ struct WebAuthCodeRepositoryTest {
         await withCheckedContinuation { continuation in
             authCodeRepo.requestAuthCode(
                 clientId: "abcd",
-                clientSecret: "abcd",
                 urlScheme: "myapp://",
                 state: "randomstate",
+                codeChallenge: "codeChallenge",
+                scope: "profile",
+                nonce: nil,
                 authType: .default,
                 presentingViewController: nil,
                 callback: { result in

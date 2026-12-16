@@ -9,10 +9,10 @@
 import UIKit
 import NidCore
 
-public final class SystemInfo {
+package final class SystemInfo {
     let currentModuleVersion: String
 
-    public init() {
+    package init() {
         self.currentModuleVersion = NidSDKVersion.current
     }
 
@@ -29,7 +29,7 @@ public final class SystemInfo {
         return model
     }
 
-    public func userAgent() -> String {
+    package func userAgent() -> String {
         let deviceModel = (deviceModelName() ?? UIDevice.current.model).replacingOccurrences(of: " ", with: "")
         let systemVersion = UIDevice.current.systemVersion.replacingOccurrences(of: " ", with: "")
         let appId = Bundle.main.bundleIdentifier ?? ""

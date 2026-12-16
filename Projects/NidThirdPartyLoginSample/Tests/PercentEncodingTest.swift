@@ -7,7 +7,7 @@
 //
 
 import Testing
-import NetworkKit
+@testable import NetworkKit
 
 enum SpecialCharacters: String, CaseIterable {
     case needPercentEncoding = "+?=&"

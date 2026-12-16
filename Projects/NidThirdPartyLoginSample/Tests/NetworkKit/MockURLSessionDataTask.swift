@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import NetworkKit
+@testable import NetworkKit
 
 class MockURLSessionDataTask: URLSessionDataTask, @unchecked Sendable {
     var resumeDidCall: () -> Void = {}
@@ -30,6 +30,7 @@ final class MockURLSession<R: MockResponseProtocol>: URLSessionProtocol {
         case shouldReturnSuccesStatusCode
         case shouldReturn404FailureStatusCode
         case shouldReturn500FailureStatusCode
+        case shouldReturn(statusCode: Int)
     }
 
     init(response: R) {
@@ -48,6 +49,8 @@ final class MockURLSession<R: MockResponseProtocol>: URLSessionProtocol {
             sessionDataTask = failureDataTask(with: request, statusCode: 400, completionHandler: completionHandler)
         case .shouldReturn500FailureStatusCode:
             sessionDataTask = failureDataTask(with: request, statusCode: 500, completionHandler: completionHandler)
+        case .shouldReturn(let statusCode):
+            sessionDataTask = failureDataTask(with: request, statusCode: statusCode, completionHandler: completionHandler)
         }
         self.sessionDataTask = sessionDataTask
         return sessionDataTask

@@ -8,7 +8,7 @@
 
 import Foundation
 
-public enum NetworkError: Error, LocalizedError, CustomStringConvertible {
+package enum NetworkError: Error, LocalizedError, CustomStringConvertible {
     case urlSessionInternalError(error: Error)
     case decodingFailed(data: Data, to: Any.Type)
     case invalidResponse
@@ -16,11 +16,11 @@ public enum NetworkError: Error, LocalizedError, CustomStringConvertible {
     case invalidQueryParams(queryParams: Parameters)
     case invalidHTTPBodyParams(bodyParams: Parameters)
 
-    public var description: String {
+    package var description: String {
         self.errorDescription ?? "Undefined"
     }
 
-    public var errorDescription: String? {
+    package var errorDescription: String? {
         switch self {
         case .urlSessionInternalError(let error): return  "URLSession internal error. \nDetailed error description: \(error)"
         case .decodingFailed(let data, let expectedType):

@@ -21,9 +21,11 @@ final class DefaultWebAuthorizationCodeRepository: WebAuthorizationCodeRepositor
 
     func requestAuthCode(
         clientId: String,
-        clientSecret: String,
         urlScheme: String,
         state: String,
+        codeChallenge: String,
+        scope: String,
+        nonce: String?,
         authType: AuthType,
         presentingViewController: UIViewController?,
         callback: @escaping (Result<(authCode: String, state: String), NidError>) -> Void
@@ -41,6 +43,9 @@ final class DefaultWebAuthorizationCodeRepository: WebAuthorizationCodeRepositor
                 clientId: clientId,
                 urlScheme: urlScheme,
                 state: state,
+                codeChallenge: codeChallenge,
+                scope: scope,
+                nonce: nonce,
                 locale: Language.current ?? "",
                 oauthOS: UIDevice.currentOS,
                 authType: authType,

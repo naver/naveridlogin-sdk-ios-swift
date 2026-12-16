@@ -14,12 +14,12 @@ public struct AccessToken: Codable {
         expiresAt < Date()
     }
 
-    public init(expiresIn: Int, tokenString: String) {
+    package init(expiresIn: Int, tokenString: String) {
         self.tokenString = tokenString
         self.expiresAt = Date().addingTimeInterval(TimeInterval(expiresIn))
     }
 
-    public init(expiresAt: Date, tokenString: String) {
+    package init(expiresAt: Date, tokenString: String) {
         self.tokenString = tokenString
         self.expiresAt = expiresAt
     }

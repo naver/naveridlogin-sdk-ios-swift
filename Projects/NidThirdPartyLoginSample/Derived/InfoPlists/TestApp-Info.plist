@@ -23,7 +23,7 @@
 			<string>NidOAuth</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>nidoauthsampleapp</string>
+				<string>nidlogin.$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 			</array>
 		</dict>
 	</array>
@@ -36,14 +36,6 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NidAppName</key>
-	<string>NidOAuth</string>
-	<key>NidClientID</key>
-	<string>jyvqXeaVOVmV</string>
-	<key>NidClientSecret</key>
-	<string>527300A0_COq1_XV33cf</string>
-	<key>NidUrlScheme</key>
-	<string>nidoauthsampleapp</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

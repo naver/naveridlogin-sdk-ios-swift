@@ -7,17 +7,17 @@
 //
 
 import Foundation
-public protocol StorableItem: Codable {
+package protocol StorableItem: Codable {
     static func fromData(_ data: Data) throws -> Self
     func toData() throws -> Data
 }
 
 extension Bool: StorableItem {
-    public static func fromData(_ data: Data) throws -> Bool {
+    package static func fromData(_ data: Data) throws -> Bool {
         return try JSONDecoder().decode(Bool.self, from: data)
     }
 
-    public func toData() throws -> Data {
+    package func toData() throws -> Data {
         return try JSONEncoder().encode(self)
     }
 }

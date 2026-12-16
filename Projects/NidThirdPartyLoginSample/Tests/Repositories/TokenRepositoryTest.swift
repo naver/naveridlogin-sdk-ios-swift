@@ -8,14 +8,15 @@
 
 import Testing
 @testable import NidLogin
-import NidCore
+@testable import NidCore
 import Foundation
 import UIKit
 
 @Suite(.serialized)
 class TokenRepositoryTest {
     let tokenRepository = DefaultTokenRepository(
-        dataSource: KeychainStorage(serviceName: "nidthirdpartylogin.keychainstorage")
+        dataSource: KeychainStorage(serviceName: "nidthirdpartylogin.keychainstorage"),
+        userStateRepository: InMemoryUserStateRepository()
     )
 
     let clientIdKey = "clientIdKey"
@@ -28,70 +29,41 @@ class TokenRepositoryTest {
         try? tokenRepository.removeToken(forKey: clientIdKey)
     }
 
-    @Test("최초로 액세스 토큰과 리프레시 토큰을 저장하고 이후 불러왔을 때 잘 가져와지는지 확인")
-    func accessTokenAndRefreshTokenRetrival() throws {
+    @Test("최초로 액세스 토큰을 저장하고 이후 불러왔을 때 잘 가져와지는지 확인")
+    func accessTokenRetrival() throws {
         try #require(tokenRepository.accessToken(for: clientIdKey) == nil)
-        try #require(tokenRepository.refreshToken(for: clientIdKey) == nil)
 
         let accessToken = AccessToken(expiresIn: 100, tokenString: "mockAccessTokenString1")
         try tokenRepository.updateAccessToken(forKey: clientIdKey, accessToken)
 
-        let refreshToken = RefreshToken(tokenString: "mockRefreshTokenString1")
-        try tokenRepository.updateRefreshToken(forKey: clientIdKey, refreshToken)
-
         #expect(tokenRepository.accessToken(for: clientIdKey) != nil && tokenRepository.accessToken(for: clientIdKey)!.tokenString == accessToken.tokenString)
-        #expect(tokenRepository.refreshToken(for: clientIdKey) != nil && tokenRepository.refreshToken(for: clientIdKey)!.tokenString == refreshToken.tokenString)
     }
 
 
-    @Test("액세스 토큰과 리프레시 토큰 삭제가 잘 작동하는지 확인. 저장된 AT나 RT가 없을 때도 에러를 던지지 않는지 확인")
-    func accessTokenAndRefreshDeletion() throws {
+    @Test("액세스 토큰 삭제가 잘 작동하는지 확인. 저장된 AT가 없을 때도 에러를 던지지 않는지 확인")
+    func accessTokenDeletion() throws {
         let accessToken = AccessToken(expiresIn: 100, tokenString: "mockAccessTokenString1")
         try tokenRepository.updateAccessToken(forKey: clientIdKey, accessToken)
 
-        let refreshToken = RefreshToken(tokenString: "mockRefreshTokenString1")
-        try tokenRepository.updateRefreshToken(forKey: clientIdKey, refreshToken)
-
         try #require(tokenRepository.accessToken(for: clientIdKey) != nil)
-        try #require(tokenRepository.refreshToken(for: clientIdKey) != nil)
         try tokenRepository.removeToken(forKey: clientIdKey)
 
         #expect(tokenRepository.accessToken(for: clientIdKey) == nil)
-        #expect(tokenRepository.refreshToken(for: clientIdKey) == nil)
         try tokenRepository.removeToken(forKey: clientIdKey)
     }
 }
 
 fileprivate struct MockLoginResultRepository: LoginResultRepository {
-    public let rt = RefreshToken(
-        tokenString: "abcdefghikjFakeRefreshToken"
-    )
-
-    // request더라도 무조건 update로 수행
-    func requestAccessToken(clientId: String, clientSecret: String, authCode: String, callback: @escaping (Result<NidCore.LoginResult, NidError>) -> Void) {
-        updateAccessToken(
-            clientId: clientId,
-            clientSecret: clientSecret,
-            refreshToken: rt,
-            callback: callback
-        )
-    }
-
-    func updateAccessToken(clientId: String, clientSecret: String, refreshToken: NidCore.RefreshToken, callback: @escaping (Result<NidCore.LoginResult, NidError>) -> Void) {
+    func requestAccessToken(clientId: String, authCode: String, codeVerifier: String, redirectURI: String, callback: @escaping (Result<NidCore.LoginResult, NidError>) -> Void) {
         let at = AccessToken(
             expiresAt: .init(),
             tokenString: UUID().uuidString
         )
 
-        let loginResult = LoginResult(
-            accessToken: at,
-            refreshToken: rt
-        )
-
-        callback(.success(loginResult))
+        callback(.success(LoginResult(accessToken: at, idToken: nil)))
     }
 
-    func revokeOAuthConnection(clientId: String, clientSecret: String, accessToken: String, callback: @escaping (Result<String, NidError>) -> Void) {
+    func revokeOAuthConnection(clientId: String, accessToken: String, callback: @escaping (Result<Void, NidError>) -> Void) {
 
     }
 }
@@ -99,9 +71,12 @@ fileprivate struct MockLoginResultRepository: LoginResultRepository {
 struct MockAppAuthCodeRepo: AppAuthorizationCodeRepository {
     func requestAuthCode(
         clientId: String,
-        clientSecret: String,
-        urlScheme: String,
+        callbackMethod: CallbackMethod,
         appName: String,
+        codeChallenge: String,
+        scope: String,
+        nonce: String?,
+        state: String,
         authType: AuthType,
         presentingViewController: UIViewController?,
         callback: @escaping (NidError) -> Void
@@ -113,93 +88,97 @@ struct MockAppAuthCodeRepo: AppAuthorizationCodeRepository {
 struct MockWebAuthCodeRepo: WebAuthorizationCodeRepository {
     func requestAuthCode(
         clientId: String,
-        clientSecret: String,
         urlScheme: String,
         state: String,
+        codeChallenge: String,
+        scope: String,
+        nonce: String?,
         authType: AuthType,
         presentingViewController: UIViewController?,
         callback: @escaping (Result<(authCode: String, state: String), NidError>) -> Void
     ) {
-        return
+        callback(.success(("mockAuthCode", state)))
     }
 }
 
 extension TokenRepositoryTest {
-    @Test("앱에서 AT 갱신 후, 현재 AT를 가져왔을 때 갱신된 값과 동일한지 확인한다. 새로 가져온 AT가 키체인에 잘 업데이트되는지 확인하기 위함.")
-    func updateAccessTokenWithAppAndCheckCurrentAccessToken() throws {
-        let tokenRepository = DefaultTokenRepository(
-            dataSource: KeychainStorage(serviceName: "nidthirdpartylogin.keychainstorage")
-        )
+    private static let mockClientId = "mockClientID"
+    private static let mockUrlScheme = "mockurlscheme"
 
-        let fetchTokenUseCase = FetchToken(
-            tokenRepository: tokenRepository
+    private func makeTokenRepository() -> DefaultTokenRepository {
+        DefaultTokenRepository(
+            dataSource: KeychainStorage(serviceName: "nidthirdpartylogin.keychainstorage"),
+            userStateRepository: InMemoryUserStateRepository()
         )
-
-        let loginResultrepository = MockLoginResultRepository()
-        let appLoginUseCase = PerformAppLogin(
-            authorizationCodeRepository: MockAppAuthCodeRepo(),
-            loginResultRepository: loginResultrepository,
-            tokenRepository: tokenRepository
-        )
-
-        try tokenRepository.updateRefreshToken(forKey: "rtKey", loginResultrepository.rt)
-        _ = appLoginUseCase.createAndExecuteProcess(
-            requestValue: .init(
-                clientId: "mockClientID",
-                clientSecret: "mockClientSecret",
-                urlScheme: "mockUrlScheme",
-                appName: "MyMockAppName"
-            ), callback: { result in
-                switch result {
-                case .success(let loginResult):
-                    let atFromCallback = loginResult.accessToken
-                    let atFromStorage = fetchTokenUseCase.accessToken(clientId: "mockClientID")!
-                    print(atFromStorage.tokenString)
-                    #expect(atFromCallback.tokenString == atFromStorage.tokenString)
-                case .failure(let error):
-                    debugPrint(error)
-                    #expect(Bool(false))
-                }
-            })
     }
 
-    @Test("웹에서 AT 갱신 후, 현재 AT를 가져왔을 때 갱신된 값과 동일한지 확인한다. 새로 가져온 AT가 키체인에 잘 업데이트되는지 확인하기 위함.")
-    func updateAccessTokenWithWebAndCheckCurrentAccessToken() throws {
-        let tokenRepository = DefaultTokenRepository(
-            dataSource: KeychainStorage(serviceName: "nidthirdpartylogin.keychainstorage")
+    @Test("앱 로그인으로 발급받은 AT를 이후에 가져왔을 때 동일한지 확인한다. 인가 코드로 받은 AT가 키체인에 잘 저장되는지 확인하기 위함.")
+    func issueAccessTokenWithAppAndCheckCurrentAccessToken() async throws {
+        let tokenRepository = makeTokenRepository()
+        let fetchTokenUseCase = FetchToken(tokenRepository: tokenRepository)
+        let appLoginUseCase = PerformAppLogin(
+            authorizationCodeRepository: MockAppAuthCodeRepo(),
+            issueAccessToken: IssueAccessToken(loginResultRepository: MockLoginResultRepository(), tokenRepository: tokenRepository),
+            pkceGenerator: DefaultPKCEGenerator(),
+            nonceGenerator: DefaultNonceGenerator(),
+            stateGenerator: FixedStateGenerator()
         )
 
-        let fetchTokenUseCase = FetchToken(
-            tokenRepository: tokenRepository
-        )
+        defer { tokenRepository.removeToken(forKey: Self.mockClientId) }
 
-        let loginResultrepository = MockLoginResultRepository()
+        let incomingURL = URL(
+            string: "\(Self.mockUrlScheme)://\(Constant.naverAppIncomingURLPage)?authCode=mockAuthCode&state=\(FixedStateGenerator.value)"
+        )!
+
+        let tokenStringFromCallback: String? = await withCheckedContinuation { continuation in
+            _ = appLoginUseCase.createAndExecuteProcess(
+                requestValue: .init(
+                    clientId: Self.mockClientId,
+                    callbackMethod: .urlScheme(Self.mockUrlScheme),
+                    appName: "MyMockAppName",
+                    scopes: [.profile],
+                    nonce: nil
+                ),
+                callback: { continuation.resume(returning: (try? $0.get())?.accessToken.tokenString) }
+            )
+
+            _ = appLoginUseCase.handleURL(incomingURL)
+        }
+
+        let tokenStringFromCallbackValue = try #require(tokenStringFromCallback)
+        let tokenFromStorage = try #require(fetchTokenUseCase.accessToken(clientId: Self.mockClientId))
+        #expect(tokenStringFromCallbackValue == tokenFromStorage.tokenString)
+    }
+
+    @Test("웹 로그인으로 발급받은 AT를 이후에 가져왔을 때 동일한지 확인한다. 인가 코드로 받은 AT가 키체인에 잘 저장되는지 확인하기 위함.")
+    func issueAccessTokenWithWebAndCheckCurrentAccessToken() async throws {
+        let tokenRepository = makeTokenRepository()
+        let fetchTokenUseCase = FetchToken(tokenRepository: tokenRepository)
         let webLoginUseCase = PerformWebLogin(
             authorizationCodeRepository: MockWebAuthCodeRepo(),
-            loginResultRepository: loginResultrepository,
-            tokenRepository: tokenRepository,
-            stateGenerator: DefaultStateGenerator()
+            issueAccessToken: IssueAccessToken(loginResultRepository: MockLoginResultRepository(), tokenRepository: tokenRepository),
+            stateGenerator: FixedStateGenerator(),
+            pkceGenerator: DefaultPKCEGenerator(),
+            nonceGenerator: DefaultNonceGenerator()
         )
 
-        tokenRepository.updateRefreshToken(forKey: "refreshTokenKey", loginResultrepository.rt)
-        _ = webLoginUseCase.createAndExecuteProcess(
-            requestValue: .init(
-                clientId: "mockClientID",
-                clientSecret: "mockClientSecret",
-                urlScheme: "mockUrlScheme",
-                appName: "mockAppName"
-            ),
-            callback: { result in
-                switch result {
-                case .success(let loginResult):
-                    let atFromCallback = loginResult.accessToken
-                    let atFromStorage = fetchTokenUseCase.accessToken(clientId: "mockClientID")!
-                    print(atFromStorage.tokenString)
-                    #expect(atFromCallback.tokenString == atFromStorage.tokenString)
-                case .failure(let error):
-                    debugPrint(error)
-                    #expect(Bool(false))
-                }
-            })
+        defer { tokenRepository.removeToken(forKey: Self.mockClientId) }
+
+        let tokenStringFromCallback: String? = await withCheckedContinuation { continuation in
+            _ = webLoginUseCase.createAndExecuteProcess(
+                requestValue: .init(
+                    clientId: Self.mockClientId,
+                    callbackMethod: .urlScheme(Self.mockUrlScheme),
+                    appName: "mockAppName",
+                    scopes: [.profile],
+                    nonce: nil
+                ),
+                callback: { continuation.resume(returning: (try? $0.get())?.accessToken.tokenString) }
+            )
+        }
+
+        let tokenStringFromCallbackValue = try #require(tokenStringFromCallback)
+        let tokenFromStorage = try #require(fetchTokenUseCase.accessToken(clientId: Self.mockClientId))
+        #expect(tokenStringFromCallbackValue == tokenFromStorage.tokenString)
     }
 }

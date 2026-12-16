@@ -9,21 +9,11 @@ import Foundation
 import NidCore
 
 extension AccessToken: StorableItem {
-    public static func fromData(_ data: Data) throws -> NidCore.AccessToken {
+    package static func fromData(_ data: Data) throws -> NidCore.AccessToken {
         return try JSONDecoder().decode(AccessToken.self, from: data)
     }
 
-    public func toData() throws -> Data {
-        return try JSONEncoder().encode(self)
-    }
-}
-
-extension RefreshToken: StorableItem {
-    public static func fromData(_ data: Data) throws -> NidCore.RefreshToken {
-        return try JSONDecoder().decode(RefreshToken.self, from: data)
-    }
-
-    public func toData() throws -> Data {
+    package func toData() throws -> Data {
         return try JSONEncoder().encode(self)
     }
 }
@@ -34,28 +24,18 @@ final class DefaultTokenRepository: TokenRepository {
             return key + ".nidAccessTokenKey"
         }
 
-        static func refreshTokenKey(for key: String) -> String {
+        static func legacyRefreshTokenKey(for key: String) -> String {
             return key + ".nidRefreshTokenKey"
         }
     }
 
     private let dataSource: PersistentStorage
+    private let userStateRepository: UserStateRepository
     private var isFirstLaunch: Bool = true
 
-    init(dataSource: PersistentStorage) {
+    init(dataSource: PersistentStorage, userStateRepository: UserStateRepository) {
         self.dataSource = dataSource
-    }
-
-    // dataSource 접근하기 전에 항상 호출되어야함. 첫 앱 실행시 AT와 RT를 삭제하는 기능 포함.
-    private func validatePreconditions(key: String) {
-        guard self.isFirstLaunch == true else { return }
-        do {
-            try dataSource.remove(key: Constant.accessTokenKey(for: key))
-            try dataSource.remove(key: Constant.refreshTokenKey(for: key))
-        } catch {
-            NidLogger.log("Failed to remove tokens", level: .info)
-        }
-        isFirstLaunch = false
+        self.userStateRepository = userStateRepository
     }
 
     func accessToken(for key: String) -> NidCore.AccessToken? {
@@ -64,18 +44,6 @@ final class DefaultTokenRepository: TokenRepository {
         do {
             let accessToken: AccessToken? = try dataSource.load(key: Constant.accessTokenKey(for: key))
             return accessToken
-        } catch {
-            NidLogger.log(error, level: .error)
-            return nil
-        }
-    }
-
-    func refreshToken(for key: String) -> NidCore.RefreshToken? {
-        validatePreconditions(key: key)
-
-        do {
-            let refreshToken: RefreshToken? = try dataSource.load(key: Constant.refreshTokenKey(for: key))
-            return refreshToken
         } catch {
             NidLogger.log(error, level: .error)
             return nil
@@ -92,24 +60,38 @@ final class DefaultTokenRepository: TokenRepository {
         }
     }
 
-    func updateRefreshToken(forKey key: String, _ refreshToken: NidCore.RefreshToken) {
-        validatePreconditions(key: key)
-
-        do {
-            try dataSource.set(refreshToken, forKey: Constant.refreshTokenKey(for: key))
-        } catch {
-            NidLogger.log(error, level: .error)
-        }
-    }
-
     func removeToken(forKey key: String) {
         validatePreconditions(key: key)
 
         do {
             try dataSource.remove(key: Constant.accessTokenKey(for: key))
-            try dataSource.remove(key: Constant.refreshTokenKey(for: key))
         } catch {
             NidLogger.log(error, level: .error)
+        }
+    }
+
+    // dataSource 접근하기 전에 항상 호출되어야함. 첫 앱 실행시 AT와 RT를 삭제하는 기능 포함.
+    private func validatePreconditions(key: String) {
+        removeLegacyRefreshTokenIfNeeded(key: key)
+
+        guard self.isFirstLaunch == true else { return }
+
+        do {
+            try dataSource.remove(key: Constant.accessTokenKey(for: key))
+        } catch {
+            NidLogger.log("Failed to remove tokens", level: .info)
+        }
+        isFirstLaunch = false
+    }
+
+    private func removeLegacyRefreshTokenIfNeeded(key: String) {
+        guard userStateRepository.didRemoveLegacyRefreshToken() == false else { return }
+
+        do {
+            try dataSource.remove(key: Constant.legacyRefreshTokenKey(for: key))
+            userStateRepository.setDidRemoveLegacyRefreshToken()
+        } catch {
+            NidLogger.log("Failed to remove legacy refresh token", level: .info)
         }
     }
 }
