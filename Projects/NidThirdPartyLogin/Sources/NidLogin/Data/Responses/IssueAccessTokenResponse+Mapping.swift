@@ -22,7 +22,6 @@ struct IssueAccessTokenResponse: Decodable, ResultResponse {
         case accessToken = "access_token"
         case tokenType = "token_type"
         case expiresIn = "expires_in"
-        case refreshToken = "refresh_token"
         case errorCode = "error"
         case description = "error_description"
     }
@@ -56,48 +55,38 @@ struct IssueAccessTokenSuccessResponse: Decodable, SuccessResponse {
     let accessToken: String
     let tokenType: String
     let expiresIn: Int
-    let refreshToken: String
+    let idToken: String?
 
     enum CodingKeys: String, CodingKey {
         case accessToken = "access_token"
         case tokenType = "token_type"
         case expiresIn = "expires_in"
-        case refreshToken = "refresh_token"
+        case idToken = "id_token"
     }
 
-    init(accessToken: String, tokenType: String, expiresIn: Int, refreshToken: String) {
+    init(accessToken: String, tokenType: String, expiresIn: Int, idToken: String?) {
         self.accessToken = accessToken
         self.tokenType = tokenType
         self.expiresIn = expiresIn
-        self.refreshToken = refreshToken
+        self.idToken = idToken
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         accessToken = try container.decode(String.self, forKey: .accessToken)
         tokenType = try container.decode(String.self, forKey: .tokenType)
-        refreshToken = try container.decode(String.self, forKey: .refreshToken)
+        idToken = try container.decodeIfPresent(String.self, forKey: .idToken)
 
-        // expiresIn이 String으로 내려와서 Int로 변환
-        let expiresInString = try container.decode(String.self, forKey: .expiresIn)
-        guard let expiresInInt = Int(expiresInString) else {
-            throw DecodingError.typeMismatch(
-                Int.self,
-                DecodingError.Context(
-                    codingPath: container.codingPath,
-                    debugDescription: "Expected String convertible to Int"
-                )
-            )
-        }
-        expiresIn = expiresInInt
+        expiresIn = try container.decode(Int.self, forKey: .expiresIn)
     }
 }
 
 extension IssueAccessTokenSuccessResponse {
     func toDomain() -> LoginResult {
-        let accessToken = AccessToken(expiresIn: self.expiresIn, tokenString: self.accessToken)
-        let refreshToken = RefreshToken(tokenString: self.refreshToken)
-        return LoginResult(accessToken: accessToken, refreshToken: refreshToken)
+        return LoginResult(
+            accessToken: AccessToken(expiresIn: self.expiresIn, tokenString: self.accessToken),
+            idToken: self.idToken.flatMap(IDToken.init(rawValue:))
+        )
     }
 }
 

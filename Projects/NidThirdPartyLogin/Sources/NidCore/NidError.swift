@@ -38,6 +38,7 @@ public enum NidError: Error, LocalizedError, CustomStringConvertible {
 
     public enum ServerErrorDetail {
         case invalidState(expected: String, actual: String?)
+        case invalidNonce(expected: String, actual: String?)
         case invalidURLResponse(URL)
         case invalidResponseFormat // 디코딩은 성공했지만, 유효하지 않은 response format으로 내려오는 경우
         case networkError(Error?)
@@ -47,6 +48,7 @@ public enum NidError: Error, LocalizedError, CustomStringConvertible {
         public var errorDescription: String? {
             switch self {
             case .invalidState(let expected, let actual): return "State not matched. \nExpected \(expected), but got \(actual ?? "Null")"
+            case .invalidNonce(let expected, let actual): return "ID Token nonce not matched. \nExpected \(expected), but got \(actual ?? "Null")"
             case .invalidURLResponse(let url): return "Invalid URL Response. \nURL: \(url)"
             case .invalidResponseFormat: return "Response is not in valid format."
             case .networkError(let error):

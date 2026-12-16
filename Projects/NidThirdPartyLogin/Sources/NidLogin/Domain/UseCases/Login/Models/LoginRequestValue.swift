@@ -6,9 +6,10 @@
 //  Apache-2.0
 //
 
+import NidCore
 import UIKit
 
-public enum AuthType {
+package enum AuthType {
     case `default`
     case reauthenticate
     case reprompt
@@ -20,29 +21,40 @@ public enum AuthType {
         case .reauthenticate: return "reauthenticate"
         }
     }
+
+    var promptValue: String? {
+        switch self {
+        case .default: return nil
+        case .reprompt: return "consent"
+        case .reauthenticate: return "login"
+        }
+    }
 }
 
-public struct LoginRequestValue {
+package struct LoginRequestValue {
     let clientId: String
-    let clientSecret: String
-    let urlScheme: String
+    let callbackMethod: CallbackMethod
     let appName: String
     let authType: AuthType
+    let scopes: Set<NidScope>
+    let nonce: String?
     weak var presentingViewController: UIViewController?
 
-    public init(
+    package init(
         clientId: String,
-        clientSecret: String,
-        urlScheme: String,
+        callbackMethod: CallbackMethod,
         appName: String,
         authType: AuthType = .default,
+        scopes: Set<NidScope>,
+        nonce: String?,
         presentingViewController: UIViewController? = nil
     ) {
         self.clientId = clientId
-        self.clientSecret = clientSecret
-        self.urlScheme = urlScheme
+        self.callbackMethod = callbackMethod
         self.appName = appName
         self.authType = authType
+        self.scopes = scopes
+        self.nonce = nonce
         self.presentingViewController = presentingViewController
     }
 }

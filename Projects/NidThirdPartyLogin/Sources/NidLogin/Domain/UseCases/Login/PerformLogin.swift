@@ -9,9 +9,9 @@
 import Foundation
 import NidCore
 
-public final class PerformLogin {
+package final class PerformLogin {
     // MARK: - Models
-    public enum LoginChannel {
+    package enum LoginChannel {
         case naverApp
         case inAppBrowser
     }
@@ -21,8 +21,6 @@ public final class PerformLogin {
     private let performAppLogin: PerformAppLogin
 
     // MARK: - Properties
-    private var currentProcess: LoginProcess?
-
     // MARK: - Initializers
     init(performWebLogin: PerformWebLogin, performAppLogin: PerformAppLogin) {
         self.performWebLogin = performWebLogin
@@ -30,25 +28,36 @@ public final class PerformLogin {
     }
 
     // MARK: - Methods
-    public func execute(
+    package func execute(
         using loginChannel: LoginChannel,
         requestValue: LoginRequestValue,
         callback: @escaping (Result<LoginResult, NidError>) -> Void
     ) {
-
-        let currentLoginUseCase: any PerformLoginUseCase
-        switch loginChannel {
-        case .inAppBrowser: currentLoginUseCase = performWebLogin
-        case .naverApp: currentLoginUseCase = performAppLogin
-        }
-
-        self.currentProcess = currentLoginUseCase.createAndExecuteProcess(
+        useCase(for: loginChannel).createAndExecuteProcess(
             requestValue: requestValue,
             callback: callback
         )
     }
 
-    public func handleURL(_ url: URL) -> Bool {
+    package func executeForAuthorizationCode(
+        using loginChannel: LoginChannel,
+        requestValue: LoginRequestValue,
+        callback: @escaping (Result<AuthorizationCodeResult, NidError>) -> Void
+    ) {
+        useCase(for: loginChannel).createAndExecuteAuthorizationCodeProcess(
+            requestValue: requestValue,
+            callback: callback
+        )
+    }
+
+    private func useCase(for loginChannel: LoginChannel) -> any PerformLoginUseCase {
+        switch loginChannel {
+        case .inAppBrowser: return performWebLogin
+        case .naverApp: return performAppLogin
+        }
+    }
+
+    package func handleURL(_ url: URL) -> Bool {
         performAppLogin.handleURL(url)
     }
 }

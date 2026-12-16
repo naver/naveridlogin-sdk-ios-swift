@@ -13,10 +13,10 @@ import OSLog
 
 /// 콘솔 로깅에 사용
 ///
-public enum LogLevel: Int, CustomStringConvertible {
+package enum LogLevel: Int, CustomStringConvertible {
     case debug, info, error
 
-    public var description: String {
+    package var description: String {
         switch self {
         case .debug: "debug"
         case .info: "info"
@@ -25,7 +25,7 @@ public enum LogLevel: Int, CustomStringConvertible {
     }
 }
 
-public final class NidLogger {
+package final class NidLogger {
     static var platform: LogPlatform = {
     #if canImport(OSLog)
     return OSLogger()
@@ -34,11 +34,11 @@ public final class NidLogger {
     #endif
     }()
 
-    public static func log(_ message: String, level: LogLevel = .debug) {
+    package static func log(_ message: String, level: LogLevel = .debug) {
         platform.log(message, level: level)
     }
 
-    public static func log(_ error: Error, level: LogLevel = .debug) {
+    package static func log(_ error: Error, level: LogLevel = .debug) {
         if error is LocalizedError {
             platform.log(error.localizedDescription, level: level)
         } else {
@@ -46,11 +46,22 @@ public final class NidLogger {
         }
     }
 
-    public static func fatalError(_ message: String, file: StaticString = #file, line: UInt = #line) -> Never {
+    /// 통합 설정이 잘못됐지만 SDK 가 대체 경로로 계속 동작할 수 있을 때 쓴다.
+    /// 릴리스 빌드에서는 로그만 남는다.
+    package static func assertionFailure(
+        _ error: Error,
+        file: StaticString = #file,
+        line: UInt = #line
+    ) {
+        log(error, level: .error)
+        Swift.assertionFailure("NidOAuth: \(error.localizedDescription)", file: file, line: line)
+    }
+
+    package static func fatalError(_ message: String, file: StaticString = #file, line: UInt = #line) -> Never {
         Swift.fatalError("NidOAuth: \(message)", file: file, line: line)
     }
 
-    public static func fatalError(_ error: Error, file: StaticString = #file, line: UInt = #line) -> Never {
+    package static func fatalError(_ error: Error, file: StaticString = #file, line: UInt = #line) -> Never {
         Swift.fatalError("NidOAuth: \(error.localizedDescription)", file: file, line: line)
     }
 }

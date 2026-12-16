@@ -13,21 +13,26 @@ import NidCore
 struct IssueAccessTokenRequest: Request {
     typealias Response = IssueAccessTokenResponse
 
-    let baseUrl: URL = Constant.nidOAuth20BaseURL
+    let baseUrl: URL = Constant.nidOAuthBaseURL
     let path: String = "token"
     let header: NetworkKit.HTTPHeaders
     let method: NetworkKit.HTTPMethod = .post
     let parameters: NetworkKit.Parameters
 
-    init(clientId: String, clientSecret: String, authCode: String, userAgent: String) {
-        let parameters = [
+    init(
+        clientId: String,
+        authCode: String,
+        codeVerifier: String,
+        redirectURI: String,
+        userAgent: String
+    ) {
+        self.parameters = [
             "grant_type": GrantType.authorizationCode.rawValue,
             "client_id": clientId,
-            "client_secret": clientSecret,
-            "code": authCode
+            "code": authCode,
+            "code_verifier": codeVerifier,
+            "redirect_uri": redirectURI
         ]
-
-        self.parameters = parameters
         self.header = .init()
             .with(.contentType(.formUrlEncoded))
             .with(.userAgent(userAgent))

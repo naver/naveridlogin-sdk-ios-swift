@@ -10,10 +10,10 @@ import Foundation
 
 public struct LoginResult {
     public let accessToken: AccessToken
-    public let refreshToken: RefreshToken
+    public let idToken: IDToken?
 
-    public init(accessToken: AccessToken, refreshToken: RefreshToken) {
+    package init(accessToken: AccessToken, idToken: IDToken?) {
         self.accessToken = accessToken
-        self.refreshToken = refreshToken
+        self.idToken = idToken
     }
 }

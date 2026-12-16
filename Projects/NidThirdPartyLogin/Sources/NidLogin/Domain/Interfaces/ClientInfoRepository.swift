@@ -6,26 +6,24 @@
 //  Apache-2.0
 //
 
-public struct ClientInfo {
-    public let clientId: String
-    public let clientSecret: String
-    public let urlScheme: String
-    public let appName: String
+import NidCore
+package struct ClientInfo {
+    package let clientId: String
+    package let callbackMethod: CallbackMethod
+    package let appName: String
 
-    public init(
+    package init(
         clientId: String,
-        clientSecret: String,
-        urlScheme: String,
+        callbackMethod: CallbackMethod,
         appName: String
     ) {
         self.clientId = clientId
-        self.clientSecret = clientSecret
-        self.urlScheme = urlScheme
+        self.callbackMethod = callbackMethod
         self.appName = appName
     }
 }
 
-public protocol ClientInfoRepository {
+package protocol ClientInfoRepository {
     func load() throws -> ClientInfo
     func save(_ clientInfo: ClientInfo)
 }

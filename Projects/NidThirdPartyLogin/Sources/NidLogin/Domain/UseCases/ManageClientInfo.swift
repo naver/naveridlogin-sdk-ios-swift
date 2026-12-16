@@ -8,14 +8,14 @@
 
 import NidCore
 
-public final class ManageClientInfo {
+package final class ManageClientInfo {
     private let clientInfoRepository: ClientInfoRepository
 
     init(clientInfoRepository: ClientInfoRepository) {
         self.clientInfoRepository = clientInfoRepository
     }
 
-    public func load() -> ClientInfo {
+    package func load() -> ClientInfo {
         do {
             return try clientInfoRepository.load()
         } catch {
@@ -23,7 +23,7 @@ public final class ManageClientInfo {
         }
     }
 
-    public func save(clientInfo: ClientInfo) {
+    package func save(clientInfo: ClientInfo) {
         clientInfoRepository.save(clientInfo)
     }
 }

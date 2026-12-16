@@ -8,6 +8,4 @@
 
 enum GrantType: String {
     case authorizationCode = "authorization_code"
-    case refreshToken = "refresh_token"
-    case delete = "delete"
 }

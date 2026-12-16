@@ -8,42 +8,45 @@
 
 import NetworkKit
 
-public final class OAuthDIContainer {
-    public struct Dependencies {
+package final class OAuthDIContainer {
+    package struct Dependencies {
         let authenticationService: WebAuthenticationService
         let network: Network
         let localStorage: PersistentStorage
-        let bundleDataSource: BundleDataSource
         let systemInfo: SystemInfo
 
-        public init(
+        package init(
             authenticationService: WebAuthenticationService,
             network: Network,
             localStorage: PersistentStorage,
-            bundleDataSource: BundleDataSource,
             systemInfo: SystemInfo
         ) {
             self.authenticationService = authenticationService
             self.network = network
             self.localStorage = localStorage
-            self.bundleDataSource = bundleDataSource
             self.systemInfo = systemInfo
         }
     }
 
     private let dependencies: Dependencies
+    private lazy var userStateRepository: DefaultuserStateRepository = {
+        DefaultuserStateRepository(persistentStorage: UserDefaultsStorage())
+    }()
     private lazy var tokenRepository: DefaultTokenRepository = {
-        DefaultTokenRepository(dataSource: dependencies.localStorage)
+        DefaultTokenRepository(
+            dataSource: dependencies.localStorage,
+            userStateRepository: makeUserStateRepository()
+        )
     }()
 
-    public init(dependencies: Dependencies) {
+    package init(dependencies: Dependencies) {
         self.dependencies = dependencies
     }
 }
 
 // MARK: - Use Cases
 extension OAuthDIContainer {
-    public func makePerformLogin() -> PerformLogin {
+    package func makePerformLogin() -> PerformLogin {
         PerformLogin(
             performWebLogin: makePerformWebLogin(),
             performAppLogin: makePerformAppLogin()
@@ -53,52 +56,55 @@ extension OAuthDIContainer {
     private func makePerformWebLogin() -> PerformWebLogin {
         return PerformWebLogin(
             authorizationCodeRepository: makeAuthCodeRepository(),
-            loginResultRepository: makeLoginResultRepository(),
-            tokenRepository: makeTokenRepository(),
-            stateGenerator: makeStateGenerator()
+            issueAccessToken: makeIssueAccessToken(),
+            stateGenerator: makeStateGenerator(),
+            pkceGenerator: makePKCEGenerator(),
+            nonceGenerator: makeNonceGenerator()
         )
     }
 
     private func makePerformAppLogin() -> PerformAppLogin {
         return PerformAppLogin(
             authorizationCodeRepository: makeAppAuthCodeRepository(),
-            loginResultRepository: makeLoginResultRepository(),
-            tokenRepository: makeTokenRepository()
+            issueAccessToken: makeIssueAccessToken(),
+            pkceGenerator: makePKCEGenerator(),
+            nonceGenerator: makeNonceGenerator(),
+            stateGenerator: makeStateGenerator()
         )
     }
 
-    public func makeFetchClientInfo() -> ManageClientInfo {
+    package func makeFetchClientInfo() -> ManageClientInfo {
         return ManageClientInfo(clientInfoRepository: makeClientInfoRepository())
     }
 
-    public func makeFetchToken() -> FetchToken {
+    package func makeFetchToken() -> FetchToken {
         return FetchToken(tokenRepository: makeTokenRepository())
     }
 
-    public func makePerformLogout() -> PerformLogout {
+    package func makePerformLogout() -> PerformLogout {
         return PerformLogout(tokenRepository: makeTokenRepository())
     }
 
-    public func makeDisconnectAccount() -> DisconnectAccount {
+    package func makeDisconnectAccount() -> DisconnectAccount {
         return DisconnectAccount(
             performLogout: makePerformLogout(),
             loginResultRepository: makeLoginResultRepository()
         )
     }
 
-    public func makeVerifyAccessToken() -> VerifyAccessToken {
+    package func makeVerifyAccessToken() -> VerifyAccessToken {
         return VerifyAccessToken(
             accessTokenVerificationRepository: makeAPIRepository()
         )
     }
 
-    public func makeFetchUserProfile() -> FetchUserProfile {
+    package func makeFetchUserProfile() -> FetchUserProfile {
         return FetchUserProfile(
             userProfileRepository: makeAPIRepository()
         )
     }
 
-    public func makePerformInitialSetUp() -> PerformInitialSetUp {
+    package func makePerformInitialSetUp() -> PerformInitialSetUp {
         return PerformInitialSetUp(listeners: [makeTokenRepository()], userStateRepository: makeUserStateRepository())
     }
 }
@@ -113,8 +119,8 @@ extension OAuthDIContainer {
         return DefaultAppAuthorizationCodeRepository(systemInfo: dependencies.systemInfo)
     }
 
-    private func makeUserStateRepository() -> UserStateRepository {
-        return DefaultuserStateRepository(persistentStorage: UserDefaultsStorage())
+    private func makeUserStateRepository() -> DefaultuserStateRepository {
+        return self.userStateRepository
     }
 
     private func makeAuthCodeRepository() -> WebAuthorizationCodeRepository {
@@ -134,6 +140,21 @@ extension OAuthDIContainer {
 
     private func makeStateGenerator() -> DefaultStateGenerator {
         return DefaultStateGenerator()
+    }
+
+    private func makeIssueAccessToken() -> IssueAccessToken {
+        return IssueAccessToken(
+            loginResultRepository: makeLoginResultRepository(),
+            tokenRepository: makeTokenRepository()
+        )
+    }
+
+    private func makeNonceGenerator() -> NonceGenerator {
+        return DefaultNonceGenerator()
+    }
+
+    private func makePKCEGenerator() -> PKCEGenerator {
+        return DefaultPKCEGenerator()
     }
 
     private func makeAPIRepository() -> DefaultOpenAPIRepository {

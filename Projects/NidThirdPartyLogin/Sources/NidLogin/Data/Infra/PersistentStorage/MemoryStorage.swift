@@ -7,21 +7,21 @@
 //
 import Foundation
 
-public final class MemoryStorage: PersistentStorage {
+package final class MemoryStorage: PersistentStorage {
     var storage: [String: Data] = [:]
 
-    public init() {}
+    package init() {}
 
-    public func set<T: StorableItem>(_ value: T, forKey key: String) throws {
+    package func set<T: StorableItem>(_ value: T, forKey key: String) throws {
         storage[key] = try value.toData()
     }
 
-    public func load<T: StorableItem>(key: String) throws -> T? {
+    package func load<T: StorableItem>(key: String) throws -> T? {
         guard let data = storage[key] else { return nil }
         return try T.fromData(data)
     }
 
-    public func remove(key: String) throws {
+    package func remove(key: String) throws {
         storage.removeValue(forKey: key)
     }
 }

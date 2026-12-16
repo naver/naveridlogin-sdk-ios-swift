@@ -14,9 +14,8 @@ public class NidOAuth {
     // MARK: - Model
     private struct Config {
         let clientID: String
-        let clientSecret: String
         let appName: String
-        let urlScheme: String
+        let callbackMethod: CallbackMethod
     }
 
     /// 로그인 결과를 반환하는 콜백입니다.
@@ -28,6 +27,7 @@ public class NidOAuth {
     /// `NidOAuth`의 싱글톤 인스턴스를 반환합니다.
     ///
     public static let shared: NidOAuth = NidOAuth()
+
     private lazy var config: Config = {
         return loadConfig()
     }()
@@ -70,9 +70,8 @@ public class NidOAuth {
         let clientInfo = manageClientInfo.load()
         return Config(
             clientID: clientInfo.clientId,
-            clientSecret: clientInfo.clientSecret,
             appName: clientInfo.appName,
-            urlScheme: clientInfo.urlScheme
+            callbackMethod: clientInfo.callbackMethod
         )
     }
 
@@ -81,12 +80,6 @@ public class NidOAuth {
     ///
     public var accessToken: AccessToken? {
         return fetchToken.accessToken(clientId: config.clientID)
-    }
-
-    /// 현재 RefreshToken을 반환합니다.
-    ///
-    public var refreshToken: RefreshToken? {
-        return fetchToken.refreshToken(clientId: config.clientID)
     }
 
     /// 로그인 방식을 설정합니다.
@@ -99,12 +92,32 @@ public class NidOAuth {
 
     /// NidOAuth를 초기화합니다.
     /// `NidOAuth`를 사용하기 전에, `AppDelegate`의 `didfinishlaunchingWithOptions`에서 호출해야 합니다.
+    /// - Parameters:
+    ///     - appName: 네이버 로그인 화면에 표시되는 앱 이름
+    ///     - clientId: 개발자센터에서 발급한 Client ID
+    ///     - universalLink: 네이버앱에서 복귀할 때 우선 사용하는 Universal Link
+    /// - Note: `universalLink`는 https 호스트·경로만 허용. 쿼리·프래그먼트 불가.
+    ///   미지정 시, 형식이 어긋날 때, 열 수 없을 때는 `urlScheme`으로 복귀.
     ///
     public func initialize(
         appName: String,
         clientId: String,
-        clientSecret: String,
-        urlScheme: String
+        universalLink: URL? = nil
+    ) {
+        do {
+            let callbackMethod = try CallbackMethod(urlScheme: CallbackMethod.bundleURLScheme, universalLink: universalLink)
+            initialize(appName: appName, clientId: clientId, callbackMethod: callbackMethod)
+        } catch {
+            // universalLink 가 없을 때와 같은 경로로 떨어진다. 로그인 자체는 urlScheme 으로 성립한다.
+            NidLogger.assertionFailure(error)
+            initialize(appName: appName, clientId: clientId, callbackMethod: .urlScheme(CallbackMethod.bundleURLScheme))
+        }
+    }
+
+    private func initialize(
+        appName: String,
+        clientId: String,
+        callbackMethod: CallbackMethod
     ) {
         guard !isReady else {
             return NidLogger.log(NidError.clientError(.multipleInitalizationAttempt))
@@ -114,8 +127,7 @@ public class NidOAuth {
         manageClientInfo.save(
             clientInfo: .init(
                 clientId: clientId,
-                clientSecret: clientSecret,
-                urlScheme: urlScheme,
+                callbackMethod: callbackMethod,
                 appName: appName
             )
         )
@@ -125,17 +137,56 @@ public class NidOAuth {
     /// 네이버로 로그인 요청을 수행합니다.
     /// - Parameters:
     ///     - viewController: 로그인 화면을 표시할 뷰컨트롤러. 넘기지 않으면 앱의 활성 윈도우에 표시
+    ///     - scopes: 요청할 scope. `.openid`를 포함하면 OIDC로 동작하며 `LoginResult`에 `IDToken` 포함
+    ///     - nonce: ID Token에 실을 nonce. 넘기지 않으면 SDK가 생성, `.openid`가 없으면 무시
     ///     - callback: 로그인 결과를 반환하는 콜백
     ///
-    public func requestLogin(from viewController: UIViewController? = nil, callback: @escaping LoginResultCompletion) {
+    public func requestLogin(
+        from viewController: UIViewController? = nil,
+        scopes: Set<NidScope> = [.profile],
+        nonce: String? = nil,
+        callback: @escaping LoginResultCompletion
+    ) {
         requestLogin(
-            requestValue: makeRequestValue(authType: .default, presentingViewController: viewController),
+            requestValue: makeRequestValue(
+                authType: .default,
+                scopes: scopes,
+                nonce: nonce,
+                presentingViewController: viewController
+            ),
+            callback: callback
+        )
+    }
+
+    /// 토큰 교환 없이 인가 코드만 받습니다. 서드파티 서버가 직접 토큰을 교환하는 경우에만 사용합니다.
+    /// - Parameters:
+    ///     - viewController: 로그인 화면을 표시할 뷰컨트롤러. 넘기지 않으면 앱의 활성 윈도우에 표시
+    ///     - scopes: 요청할 scope. `.openid`를 포함하면 OIDC로 동작하며 `AuthorizationCodeResult`에 nonce 포함
+    ///     - nonce: ID Token에 실을 nonce. 넘기지 않으면 SDK가 생성, `.openid`가 없으면 무시
+    ///     - callback: 인가 코드를 반환하는 콜백. SDK는 토큰을 교환하지도 저장하지도 않습니다
+    ///
+    public func requestAuthorizationCode(
+        from viewController: UIViewController? = nil,
+        scopes: Set<NidScope> = [.profile],
+        nonce: String? = nil,
+        callback: @escaping (Result<AuthorizationCodeResult, NidError>) -> Void
+    ) {
+        performLogin.executeForAuthorizationCode(
+            using: loginChannel,
+            requestValue: makeRequestValue(
+                authType: .default,
+                scopes: scopes,
+                nonce: nonce,
+                presentingViewController: viewController
+            ),
             callback: callback
         )
     }
 
     /// 네이버앱에서 들어온 콜백 URL을 처리합니다.
     /// `SceneDelegate`의 `openURLContexts` 혹은 `AppDelegate`의 `openURL`에서 호출합니다.
+    /// Universal Link는 `scene(_:continue:)` 혹은 `application(_:continue:restorationHandler:)`에서
+    /// `activityType`이 `NSUserActivityTypeBrowsingWeb`인지 확인한 뒤 `webpageURL`을 넘깁니다.
     /// - Parameters:
     ///     - url: 처리할 콜백 URL
     /// - Returns: `NidOAuth`가 처리해야하는 URL이며 처리가 완료되었을 때 `true`, 그렇지 않은 경우 `false`를 반환
@@ -161,7 +212,6 @@ public class NidOAuth {
     public func disconnect(callback: @escaping (Result<Void, NidError>) -> Void) {
         disconnectAccount.execute(
             clientId: config.clientID,
-            clientSecret: config.clientSecret,
             accessToken: accessToken,
             callback: callback
         )
@@ -170,11 +220,23 @@ public class NidOAuth {
     /// 사용자에게 프로필 항목 접근 권한 동의를 재요청합니다.
     /// - Parameters:
     ///   - viewController: 권한 재요청 화면을 표시할 뷰컨트롤러. 넘기지 않으면 앱의 활성 윈도우에 표시
+    ///   - scopes: 요청할 scope. `.openid`를 포함하면 OIDC로 동작하며 `LoginResult`에 `IDToken` 포함
+    ///   - nonce: ID Token에 실을 nonce. 넘기지 않으면 SDK가 생성, `.openid`가 없으면 무시
     ///   - callback: 권한 재요청 결과를 반환하는 콜백
     ///
-    public func repromptPermissions(from viewController: UIViewController? = nil, callback: @escaping LoginResultCompletion) {
+    public func repromptPermissions(
+        from viewController: UIViewController? = nil,
+        scopes: Set<NidScope> = [.profile],
+        nonce: String? = nil,
+        callback: @escaping LoginResultCompletion
+    ) {
         requestLogin(
-            requestValue: makeRequestValue(authType: .reprompt, presentingViewController: viewController),
+            requestValue: makeRequestValue(
+                authType: .reprompt,
+                scopes: scopes,
+                nonce: nonce,
+                presentingViewController: viewController
+            ),
             callback: callback
         )
     }
@@ -182,11 +244,23 @@ public class NidOAuth {
     /// 사용자에게 다시 한번 인증을 수행하게끔합니다.
     /// - Parameters:
     ///     - viewController: 재인증 화면을 표시할 뷰컨트롤러. 넘기지 않으면 앱의 활성 윈도우에 표시
+    ///     - scopes: 요청할 scope. `.openid`를 포함하면 OIDC로 동작하며 `LoginResult`에 `IDToken` 포함
+    ///     - nonce: ID Token에 실을 nonce. 넘기지 않으면 SDK가 생성, `.openid`가 없으면 무시
     ///     - callback: 재인증 결과를 반환하는 콜백
     ///
-    public func reauthenticate(from viewController: UIViewController? = nil, callback: @escaping LoginResultCompletion) {
+    public func reauthenticate(
+        from viewController: UIViewController? = nil,
+        scopes: Set<NidScope> = [.profile],
+        nonce: String? = nil,
+        callback: @escaping LoginResultCompletion
+    ) {
         requestLogin(
-            requestValue: makeRequestValue(authType: .reauthenticate, presentingViewController: viewController),
+            requestValue: makeRequestValue(
+                authType: .reauthenticate,
+                scopes: scopes,
+                nonce: nonce,
+                presentingViewController: viewController
+            ),
             callback: callback
         )
     }
@@ -218,30 +292,36 @@ public class NidOAuth {
 extension NidOAuth {
     private func makeRequestValue(
         authType: AuthType,
+        scopes: Set<NidScope>,
+        nonce: String?,
         presentingViewController: UIViewController?
     ) -> LoginRequestValue {
         LoginRequestValue(
             clientId: config.clientID,
-            clientSecret: config.clientSecret,
-            urlScheme: config.urlScheme,
+            callbackMethod: config.callbackMethod,
             appName: config.appName,
             authType: authType,
+            scopes: scopes,
+            nonce: nonce,
             presentingViewController: presentingViewController
         )
     }
 
     private func requestLogin(requestValue: LoginRequestValue, callback: @escaping LoginResultCompletion) {
         performLogin.execute(
-            using: shouldUseApp() ? .naverApp : .inAppBrowser,
+            using: loginChannel,
             requestValue: requestValue,
             callback: callback
         )
     }
 
-    private func shouldUseApp() -> Bool {
-        return behavior == .app || (behavior == .appPreferredWithInAppBrowserFallback && isNaverAppInstalled())
+    private var loginChannel: PerformLogin.LoginChannel {
+        if behavior == .app || (behavior == .appPreferredWithInAppBrowserFallback && isNaverAppInstalled()) {
+            return .naverApp
+        } else {
+            return .inAppBrowser
+        }
     }
-
 
     private func isNaverAppInstalled() -> Bool {
         UIApplication.shared.canOpenURLScheme("\(Constant.naverAppThirdLoginScheme)://")

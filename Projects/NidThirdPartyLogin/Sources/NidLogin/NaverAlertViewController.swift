@@ -9,8 +9,8 @@
 import UIKit
 import NidCore
 
-public final class NaverAlertViewController: UIAlertController {
-    public static func alertView(message: String, okTitle: String, cancelTitle: String, okAction: @escaping () -> Void, cancelAction: @escaping () -> Void) -> NaverAlertViewController {
+final class NaverAlertViewController: UIAlertController {
+    static func alertView(message: String, okTitle: String, cancelTitle: String, okAction: @escaping () -> Void, cancelAction: @escaping () -> Void) -> NaverAlertViewController {
         let alertVC = NaverAlertViewController(title: nil, message: message, preferredStyle: .alert)
         alertVC.addAction(cancelActionWithTitle(title: cancelTitle, completion: cancelAction))
         alertVC.addAction(okActionWithTitle(title: okTitle, completion: okAction))
@@ -33,7 +33,7 @@ public final class NaverAlertViewController: UIAlertController {
 
     private var alertWindow: UIWindow?
 
-    public func show(on presentingViewController: UIViewController? = nil) {
+    func show(on presentingViewController: UIViewController? = nil) {
         let anchorScene = presentingViewController?.view.window?.windowScene
         guard let windowScene = anchorScene ?? UIApplication.activeWindowScene() else {
             NidLogger.log(NidError.clientError(.presentationAnchorNotFound), level: .error)
@@ -50,7 +50,7 @@ public final class NaverAlertViewController: UIAlertController {
         self.alertWindow = alertWindow
     }
 
-    public override func viewWillDisappear(_ animated: Bool) {
+    override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         self.alertWindow?.isHidden = true
         self.alertWindow = nil

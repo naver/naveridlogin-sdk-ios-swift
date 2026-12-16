@@ -9,7 +9,7 @@
 import Foundation
 import NidCore
 
-public final class DisconnectAccount {
+package final class DisconnectAccount {
     private let performLogout: PerformLogout
     private let loginResultRepository: LoginResultRepository
 
@@ -21,9 +21,8 @@ public final class DisconnectAccount {
         self.loginResultRepository = loginResultRepository
     }
 
-    public func execute(
+    package func execute(
         clientId: String,
-        clientSecret: String,
         accessToken: AccessToken?,
         callback: @escaping (Result<Void, NidError>) -> Void
     ) {
@@ -35,7 +34,6 @@ public final class DisconnectAccount {
 
         self.loginResultRepository.revokeOAuthConnection(
             clientId: clientId,
-            clientSecret: clientSecret,
             accessToken: accessToken.tokenString,
             callback: { [weak self] result in
                 switch result {

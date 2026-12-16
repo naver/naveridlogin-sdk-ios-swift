@@ -12,5 +12,10 @@ protocol PerformLoginUseCase {
     func createAndExecuteProcess(
         requestValue: LoginRequestValue,
         callback: @escaping (Result<LoginResult, NidError>) -> Void
-    ) -> LoginProcess
+    )
+
+    func createAndExecuteAuthorizationCodeProcess(
+        requestValue: LoginRequestValue,
+        callback: @escaping (Result<AuthorizationCodeResult, NidError>) -> Void
+    )
 }

@@ -8,7 +8,7 @@
 
 import Foundation
 
-public protocol URLSessionProtocol {
+package protocol URLSessionProtocol {
     typealias DataTaskResult = @Sendable (Data?, URLResponse?, Error?) -> Void
 
     func dataTask(

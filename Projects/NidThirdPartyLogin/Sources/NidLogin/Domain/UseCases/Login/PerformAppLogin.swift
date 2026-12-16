@@ -10,21 +10,21 @@ import Foundation
 import NetworkKit
 import NidCore
 
-public struct PerformAppLoginRequestValue {
+package struct PerformAppLoginRequestValue {
     let clientId: String
-    let clientSecret: String
     let urlScheme: String
     let appName: String
 
-    public init(clientId: String, clientSecret: String, urlScheme: String, appName: String) {
+    package init(clientId: String, urlScheme: String, appName: String) {
         self.clientId = clientId
-        self.clientSecret = clientSecret
         self.urlScheme = urlScheme
         self.appName = appName
     }
 }
 
 private enum AppAuthCode: String {
+    case canceledByUser = "2"
+    case naverAppVersionInvalid = "4"
     case invalidRequest = "6"
     case unauthorizedClient = "7"
     case unsupportedResponseType = "8"
@@ -33,6 +33,8 @@ private enum AppAuthCode: String {
 
     var fullErrorCode: String {
         switch self {
+        case .canceledByUser: return "canceled_by_user"
+        case .naverAppVersionInvalid: return "naver_app_version_invalid"
         case .invalidRequest: return "invalid_request"
         case .unauthorizedClient: return "unauthorized_client"
         case .unsupportedResponseType: return "unsupported_response_type"
@@ -43,6 +45,8 @@ private enum AppAuthCode: String {
 
     var errorDescription: String? {
         switch self {
+        case .canceledByUser: return nil
+        case .naverAppVersionInvalid: return "네이버앱 업데이트가 필요한 요청인데 사용자가 업데이트를 취소했습니다."
         case .invalidRequest: return "파라미터가 잘못되었거나 요청문이 잘못되었습니다."
         case .unauthorizedClient: return "인증받지 않은 인증 코드(authorization code)로 요청했습니다."
         case .unsupportedResponseType: return "정의되지 않은 반환 형식으로 요청했습니다."
@@ -51,11 +55,16 @@ private enum AppAuthCode: String {
         }
     }
 
-    public func toNidError(detail: String?) -> NidError {
-        NidError.serverError(
+    package func toNidError(detail: String?) -> NidError {
+        // 웹 경로와 동일하게, 동의 거부(access_denied)도 사용자 취소로 취급한다
+        if self == .canceledByUser || (self == .undefined && detail == "access_denied") {
+            return NidError.clientError(.canceledByUser)
+        }
+        return NidError.serverError(
             .authError(
                 errorCode: self.fullErrorCode,
-                errorDescription: self.errorDescription ?? detail)
+                errorDescription: self.errorDescription ?? detail
+            )
         )
     }
 }
@@ -66,14 +75,17 @@ final class PerformAppLogin: PerformLoginUseCase {
 
     struct IncomingURLKeys {
         static let authCode = "authCode"
+        static let state = "state"
         static let errorCode = "code"
         static let errorDescription = "error_detail"
     }
 
     // MARK: - Repositories
     private let authorizationCodeRepository: AppAuthorizationCodeRepository
-    private let loginResultRepository: LoginResultRepository
-    private let tokenRepository: TokenRepository
+    private let issueAccessToken: IssueAccessToken
+    private let pkceGenerator: PKCEGenerator
+    private let nonceGenerator: NonceGenerator
+    private let stateGenerator: StateGenerator
 
     // MARK: - Properties
 
@@ -82,47 +94,42 @@ final class PerformAppLogin: PerformLoginUseCase {
     private static let connectionLostAvoidanceDelay: TimeInterval = 0.3
 
     private var process: AppLoginProcess?
-    private var callback: ((Result<LoginResult, NidError>) -> Void)?
-    private lazy var saveTokenWithLoginResult: (Result<LoginResult, NidError>, String) -> Void = { [weak self] (result, clientId) in
-        switch result {
-        case .success(let loginResult):
-            self?.save(
-                accessToken: loginResult.accessToken,
-                refreshToken: loginResult.refreshToken,
-                clientId: clientId
-            )
-        case .failure(let error):
-            NidLogger.log(error.localizedDescription)
-        }
-    }
-
+    private var authCodeCompletion: ((AppLoginProcess, Result<String, NidError>) -> Void)?
     init(
         authorizationCodeRepository: AppAuthorizationCodeRepository,
-        loginResultRepository: LoginResultRepository,
-        tokenRepository: TokenRepository
+        issueAccessToken: IssueAccessToken,
+        pkceGenerator: PKCEGenerator,
+        nonceGenerator: NonceGenerator,
+        stateGenerator: StateGenerator
     ) {
         self.authorizationCodeRepository = authorizationCodeRepository
-        self.loginResultRepository = loginResultRepository
-        self.tokenRepository = tokenRepository
+        self.issueAccessToken = issueAccessToken
+        self.pkceGenerator = pkceGenerator
+        self.nonceGenerator = nonceGenerator
+        self.stateGenerator = stateGenerator
     }
 
     func createAndExecuteProcess(
         requestValue: LoginRequestValue,
-        callback: @escaping (Result<NidCore.LoginResult, NidError>) -> Void
-    ) -> any LoginProcess {
+        callback: @escaping (Result<LoginResult, NidError>) -> Void
+    ) {
+        requestAuthCode(requestValue: requestValue) { [weak self] process, result in
+            switch result {
+            case .success(let authCode):
+                self?.requestAccessToken(authCode: authCode, process: process, canRetryOnConnectionLost: true, callback: callback)
+            case .failure(let error):
+                callback(.failure(error))
+            }
+        }
+    }
 
-        let process = AppLoginProcess(
-            clientID: requestValue.clientId,
-            clientSecret: requestValue.clientSecret,
-            urlScheme: requestValue.urlScheme,
-            appName: requestValue.appName,
-            authType: requestValue.authType,
-            presentingViewController: requestValue.presentingViewController
-        )
-
-        self.process = process
-        self.execute(process: process, callback: callback)
-        return process
+    func createAndExecuteAuthorizationCodeProcess(
+        requestValue: LoginRequestValue,
+        callback: @escaping (Result<AuthorizationCodeResult, NidError>) -> Void
+    ) {
+        requestAuthCode(requestValue: requestValue) { process, result in
+            callback(result.map(process.authorizationCodeResult))
+        }
     }
 
     /// 들어온 Redirect URL이 네이버앱 로그인 페이지에서 넘어온 URL인지 확인하며, 맞다면 액세스 토큰을 요청한다
@@ -134,14 +141,20 @@ final class PerformAppLogin: PerformLoginUseCase {
         guard let authCode = url.extract(IncomingURLKeys.authCode) else {
             if let errorCode = url.extract(IncomingURLKeys.errorCode) {
                 let appAuthCode = AppAuthCode(rawValue: errorCode) ?? .undefined
-                callback?(.failure(appAuthCode.toNidError(detail: url.extract(IncomingURLKeys.errorDescription))))
+                authCodeCompletion?(process, .failure(appAuthCode.toNidError(detail: url.extract(IncomingURLKeys.errorDescription))))
             } else {
-                callback?(.failure(.serverError(.invalidURLResponse(url))))
+                authCodeCompletion?(process, .failure(.serverError(.invalidURLResponse(url))))
             }
             return true
         }
 
-        requestAccessToken(authCode: authCode, process: process, canRetryOnConnectionLost: true)
+        let incomingState = url.extract(IncomingURLKeys.state)
+        guard incomingState == process.state else {
+            authCodeCompletion?(process, .failure(.serverError(.invalidState(expected: process.state, actual: incomingState))))
+            return true
+        }
+
+        authCodeCompletion?(process, .success(authCode))
 
         return true
     }
@@ -149,24 +162,23 @@ final class PerformAppLogin: PerformLoginUseCase {
     private func requestAccessToken(
         authCode: String,
         process: AppLoginProcess,
-        canRetryOnConnectionLost: Bool
+        canRetryOnConnectionLost: Bool,
+        callback: @escaping (Result<LoginResult, NidError>) -> Void
     ) {
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.connectionLostAvoidanceDelay) { [weak self] in
             guard let self else { return }
-            self.loginResultRepository.requestAccessToken(
-                clientId: process.clientID,
-                clientSecret: process.clientSecret,
+            self.issueAccessToken.execute(
                 authCode: authCode,
+                process: process,
                 callback: { [weak self] result in
                     guard let self else { return }
 
                     if canRetryOnConnectionLost, case .failure(let error) = result, Self.isConnectionLost(error) {
-                        self.requestAccessToken(authCode: authCode, process: process, canRetryOnConnectionLost: false)
+                        self.requestAccessToken(authCode: authCode, process: process, canRetryOnConnectionLost: false, callback: callback)
                         return
                     }
 
-                    self.saveTokenWithLoginResult(result, process.clientID)
-                    self.callback?(result)
+                    callback(result)
                 })
         }
     }
@@ -183,91 +195,43 @@ final class PerformAppLogin: PerformLoginUseCase {
 }
 
 extension PerformAppLogin {
-    private func execute(
-        process: AppLoginProcess,
-        callback: @escaping (Result<LoginResult, NidError>) -> Void
+    private func requestAuthCode(
+        requestValue: LoginRequestValue,
+        completion: @escaping (AppLoginProcess, Result<String, NidError>) -> Void
     ) {
-        self.process = process
-        if AuthType.default == process.authType, let refreshToken = tokenRepository.refreshToken(for: process.clientID) {
-            requestAccessTokenWithRefreshToken(
-                refreshToken: refreshToken,
-                process: process,
-                callback: callback
-            )
-            return
-        }
-
         // 앱으로 reauthenticate하는 경우 그냥 login 수행
-        var updatedProcess = process
-        if AuthType.reauthenticate == process.authType {
-            updatedProcess = AppLoginProcess(clientID: process.clientID, clientSecret: process.clientSecret, urlScheme: process.urlScheme, appName: process.appName, authType: .default)
-        }
-
-        self.process = updatedProcess
-        requestAccessTokenWithAuthCode(
-            process: updatedProcess,
-            callback: callback
+        let process = AppLoginProcess(
+            clientID: requestValue.clientId,
+            callbackMethod: requestValue.callbackMethod,
+            appName: requestValue.appName,
+            authType: requestValue.authType == .reauthenticate ? .default : requestValue.authType,
+            pkce: pkceGenerator.generate(),
+            scopes: requestValue.scopes,
+            nonce: LoginNonce(scopes: requestValue.scopes, requested: requestValue.nonce, generator: nonceGenerator),
+            state: stateGenerator.generate(),
+            presentingViewController: requestValue.presentingViewController
         )
-    }
+        self.process = process
+        self.authCodeCompletion = completion
 
-    private func requestAccessTokenWithAuthCode(
-        process: AppLoginProcess,
-        callback: @escaping (Result<LoginResult, NidError>) -> Void
-    ) {
-        self.callback = callback
-        authorizationCodeRepository
-            .requestAuthCode(
-                clientId: process.clientID,
-                clientSecret: process.clientSecret,
-                urlScheme: process.urlScheme,
-                appName: process.appName,
-                authType: process.authType,
-                presentingViewController: process.presentingViewController,
-                callback: { callback(.failure($0)) })
-    }
-
-    private func requestAccessTokenWithRefreshToken(
-        refreshToken: RefreshToken,
-        process: ProcessType,
-        callback: @escaping (Result<LoginResult, NidError>) -> Void
-    ) {
-        loginResultRepository.updateAccessToken(
+        authorizationCodeRepository.requestAuthCode(
             clientId: process.clientID,
-            clientSecret: process.clientSecret,
-            refreshToken: refreshToken,
-            callback: { [weak self] result in
-                switch result {
-                case .success:
-                    self?.saveTokenWithLoginResult(result, process.clientID)
-                    callback(result)
-                case .failure:
-                    DispatchQueue.main.async {
-                        self?.requestAccessTokenWithAuthCode(
-                            process: process,
-                            callback: callback
-                        )
-                    }
-                }
-            }
+            callbackMethod: process.callbackMethod,
+            appName: process.appName,
+            codeChallenge: process.pkce.codeChallenge,
+            scope: process.scopes.parameterValue,
+            nonce: process.nonce.value,
+            state: process.state,
+            authType: process.authType,
+            presentingViewController: process.presentingViewController,
+            callback: { completion(process, .failure($0)) }
         )
     }
 }
 
 extension PerformAppLogin {
     private func isNaverAppLoginRedirectURL(_ incomingURL: URL) -> Bool {
-        if process?.urlScheme.lowercased() == incomingURL.scheme?.lowercased() &&
-            Constant.naverAppIncomingURLPage == incomingURL.host {
-            return true
-        }
-        return false
+        process?.callbackMethod.accepts(incomingURL) == true
     }
 
-    private func save(accessToken: AccessToken, refreshToken: RefreshToken, clientId: String) {
-        do {
-            try tokenRepository.updateAccessToken(forKey: clientId, accessToken)
-            try tokenRepository.updateRefreshToken(forKey: clientId, refreshToken)
-        } catch {
-            NidLogger.log(error.localizedDescription, level: .error)
-        }
-    }
 }

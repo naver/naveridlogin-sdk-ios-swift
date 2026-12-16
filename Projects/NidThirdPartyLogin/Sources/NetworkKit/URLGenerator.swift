@@ -8,14 +8,14 @@
 
 import Foundation
 
-public protocol URLConvertible {
+package protocol URLConvertible {
     var baseURLString: String { get }
     var path: [String] { get }
     var parameters: [String: Any] { get }
 }
 
-final public class URLGenerator {
-    static public func generateURL(_ urlConvertible: URLConvertible) -> URL? {
+final package class URLGenerator {
+    static package func generateURL(_ urlConvertible: URLConvertible) -> URL? {
         return generateURLWithPercentEncoded(
             baseURLString: urlConvertible.baseURLString,
             paths: urlConvertible.path,

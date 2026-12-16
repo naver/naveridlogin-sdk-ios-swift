@@ -1,1 +1,3 @@
+#include? "../../../Scripts/dev/nid-sample-local.xcconfig"
+
 BUDNLE_ID_SUFFIX = dev

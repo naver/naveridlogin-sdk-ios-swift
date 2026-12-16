@@ -26,19 +26,26 @@ final class DefaultAppAuthorizationCodeRepository: AppAuthorizationCodeRepositor
 
     func requestAuthCode(
         clientId: String,
-        clientSecret: String,
-        urlScheme: String,
+        callbackMethod: CallbackMethod,
         appName: String,
+        codeChallenge: String,
+        scope: String,
+        nonce: String?,
+        state: String,
         authType: AuthType,
         presentingViewController: UIViewController?,
         callback: @escaping (NidError) -> Void) {
         let authCodeRequest = AppAuthCodeRequest(
             parameters: .init(
-                callbackScheme: urlScheme,
+                callbackMethod: callbackMethod,
                 extOauthConsumerKey: clientId,
                 extAppName: appName,
                 authType: authType,
-                extSdkVersion: systemInfo.currentModuleVersion
+                extSdkVersion: systemInfo.currentModuleVersion,
+                codeChallenge: codeChallenge,
+                scope: scope,
+                nonce: nonce,
+                state: state
             )
         )
 

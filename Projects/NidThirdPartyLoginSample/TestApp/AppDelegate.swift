@@ -15,9 +15,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         NidOAuth.shared
             .initialize(
                 appName: "NidOAuth",
-                clientId: "jyvqXeaVOVmV",
-                clientSecret: "527300A0_COq1_XV33cf",
-                urlScheme: "nidoauthsampleapp"
+                clientId: "jyvqXeaVOVmV"
             )
         return true
     }

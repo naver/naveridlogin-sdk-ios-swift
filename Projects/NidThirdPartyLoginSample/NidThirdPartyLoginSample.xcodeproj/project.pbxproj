@@ -8,58 +8,82 @@
 
 /* Begin PBXBuildFile section */
 		003850C67CFA4497330BE8E7 /* TuistBundle+TestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A6F66FB5B364F97353B6E7 /* TuistBundle+TestApp.swift */; };
+		0E14CBC7DD3E039CE2E78383 /* IDTokenVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C528D50E52DAE6D470BA89B /* IDTokenVerifier.swift */; };
 		139C6DE098A3FD4772AFE4A6 /* TuistAssets+TestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBA7C0A5FED937D57597CDE3 /* TuistAssets+TestApp.swift */; };
+		16055BB540C39BF6167F7C62 /* AppLoginStateTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5F8F952C7F5BA2C868C464 /* AppLoginStateTest.swift */; };
 		17383BB05E3101DF08BB2B1F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1F5B4CE42406F7998CA4767B /* Assets.xcassets */; };
+		1982F626953DF112623EB16B /* AppLoginCancelCallbackTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD861BF4457002B256311237 /* AppLoginCancelCallbackTest.swift */; };
+		1AF1E0C3A179149E3F3322D2 /* NidClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B51CB586BB8A1A7A25507A /* NidClient.swift */; };
 		1C23D1B576E89184C4FDBB15 /* AccessTokenVerificationRepositoryTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8AF5C1876A69C0238319AD /* AccessTokenVerificationRepositoryTest.swift */; };
-		1FF3B6929F06C3AF638F6022 /* DetailTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62ED880BF863AC1DA599A7D1 /* DetailTableViewCell.swift */; };
+		1E503ECDDC8249C54582A64D /* IDTokenFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 972468D453509CA7C6942309 /* IDTokenFixture.swift */; };
 		24FAD54E8C22989102B3FF26 /* NidThirdPartyLogin.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 53A98E250188940E00A2571C /* NidThirdPartyLogin.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		29D0BF85B2FBD33701E11FAB /* SystemInfoTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F1DEBD056FDF3193E3A6B1 /* SystemInfoTest.swift */; };
 		2AC5EFCB67F0A849FC5DDB60 /* NidLoggerTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F09EADDFF559A643B14FD9 /* NidLoggerTest.swift */; };
 		3018F36B26DF7DF6FCDD0D5D /* NidError+.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F7F569BB528D3E9BA2E6D0 /* NidError+.swift */; };
 		38BFBBC9A381524427ECE678 /* NidCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0BF378006C834AAE647FB646 /* NidCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3A4DECB8DAA4B415AD4A3AEA /* AuthorizationCodeResultTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B1B0ED5225665BDAF771BC /* AuthorizationCodeResultTest.swift */; };
+		3BD4242F9FE356FAE42DAA9C /* AppLoginOIDCTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5F4690811A599F8422F9A5A /* AppLoginOIDCTest.swift */; };
+		3FF8FA28B1D4AEE3ADE9A9F9 /* IDTokenTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097AF924A1D4DB2090CAD430 /* IDTokenTest.swift */; };
+		40A2F9EE577CA51EFBC11D11 /* SharedRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6114AC27F2408408FFDB6EB8 /* SharedRows.swift */; };
 		40B0C752DA0FC7D3070AD6A1 /* AppLoginConnectionLostTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = E848A2D6C92FEBCFCC31A19C /* AppLoginConnectionLostTest.swift */; };
-		436438F92A72D0D124BCBEFB /* SegmentedControlCellTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395403AD1BC24DDE283D9049 /* SegmentedControlCellTableViewCell.swift */; };
 		489DD308A67E866A2DE551FB /* PercentEncodingTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD2614B962A459DF277F28F /* PercentEncodingTest.swift */; };
-		531A3102CD4620D6D3AC30D9 /* SectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7DEACE798CD7D06CACDA2F5 /* SectionHeaderView.swift */; };
 		53B83691E91F18A2DAC047AA /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91CBB0A0EBF458964426B460 /* SceneDelegate.swift */; };
 		58D9B27C1DCD8C64697D3268 /* DefaultNetworkTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB3B9FF545BE0718C39ADCAA /* DefaultNetworkTest.swift */; };
-		671375378F0341C73C6E25A0 /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABFA9EFE4F2521D43911B87 /* MainViewModel.swift */; };
-		699E51698FDB9D37E719B7D0 /* UIViewController+.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB64D599CBFA25481EC4E7FA /* UIViewController+.swift */; };
+		5A4B4934182632873190AA02 /* DemoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09AE23342D03139CDCC35CC /* DemoViewModel.swift */; };
+		5F8583E291EE57C0A23701A1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9B4BE7EC12360236018C23D2 /* Localizable.xcstrings */; };
+		5FDA96D0921CAC70DEB4D9D5 /* ClientConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5EBDA8BB028138F39A176C1 /* ClientConfiguration.swift */; };
+		62EDB87CA12A20CE4E6D1D2E /* AppLoginCallbackURLTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813F6710E6AFD013A65B3964 /* AppLoginCallbackURLTest.swift */; };
 		6A189AE8E502C2EF2D1D9A0A /* TokenRepositoryTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C66005E8DDE86CCA94779F38 /* TokenRepositoryTest.swift */; };
+		6B5471E693C4C583A3B56AAE /* SampleAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7908AC856DD05ACCD9A4529 /* SampleAction.swift */; };
 		703FCCCF97CFB9B2CDD157D2 /* NidCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0BF378006C834AAE647FB646 /* NidCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		71EAE71E7370C91F9DA872A9 /* AppAuthCodeRequestTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FACE0B24E899E2316A99A07 /* AppAuthCodeRequestTest.swift */; };
+		72BEB89702AFD1B9D3072CCF /* PKCEGeneratorTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECE10F5168B2254D6DCE8AC3 /* PKCEGeneratorTest.swift */; };
 		73A786BACA0D880FD2577018 /* StateVerificationTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92B724A61F5A5DEF436F47F2 /* StateVerificationTest.swift */; };
+		782D4610206013EBB91CC2A0 /* WebAuthCodeRequestTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19D1E6F5531B6977497433C /* WebAuthCodeRequestTest.swift */; };
 		79308AFC4B455147241AA571 /* TestHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 991EDFA2CCF6D3A2F15A963D /* TestHelper.swift */; };
-		79C5EBAFCBF0491C35835B59 /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48AA664285737A03E08D4BE /* HeaderView.swift */; };
+		7A27919156F84D144CE93301 /* OutcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9824D579305E602E54BCD967 /* OutcomeView.swift */; };
+		7B0016F11CFD12F6A0A8DD26 /* WebLoginOIDCTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8336EDF7CCDBB15D8E903176 /* WebLoginOIDCTest.swift */; };
 		80BCF847CE43B2D069062185 /* HTTPHeadersTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327B69971955DC870AC5F9F7 /* HTTPHeadersTest.swift */; };
 		86DFCE04CB8B0DFCD1E3B20F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1F5B4CE42406F7998CA4767B /* Assets.xcassets */; };
-		890DCEC3C528A2D7D7A4A2B9 /* ClientConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5912D7BA412742C6E0D5B967 /* ClientConfiguration.swift */; };
+		902CF4D6B3CDCB42E42A9A78 /* SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077188517DDAA6A364F9D2C7 /* SampleApp.swift */; };
+		9032328A56AED58C96BA22F6 /* DemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A9F5275AFAA3EEDA93472B /* DemoView.swift */; };
 		95881707DA1ED150541A71FF /* AccessTokenTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD51A2A73746471B9AD859A6 /* AccessTokenTest.swift */; };
-		A02F91DD5837479D54B38355 /* TitleTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF090A11DFE39AB748045EF2 /* TitleTableViewCell.swift */; };
+		A52D3532BA5D50C25F324F99 /* LoginProcessPKCETest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B8788CF3E3D1ECDEE98E1C /* LoginProcessPKCETest.swift */; };
+		A57813EFB6E7DE0581C0FAFD /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0350D2448DD7AF6E3D242ED9 /* AppSettings.swift */; };
 		A7C213900D89033B0B732276 /* NidThirdPartyLogin.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53A98E250188940E00A2571C /* NidThirdPartyLogin.framework */; };
+		A7EAD3760C9A995078DC66ED /* LegacyRefreshTokenRemovalTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB9C373E3DBBBEB31012022 /* LegacyRefreshTokenRemovalTest.swift */; };
+		AF1D7DAE99BD8D6E3987E7DF /* IssueAccessTokenRequestTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = D678BF1B23CF02C05294FB34 /* IssueAccessTokenRequestTest.swift */; };
 		B177558F9AF9D0539747DE24 /* LoginRepositoryTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C128A47B3EC766958CCC51 /* LoginRepositoryTest.swift */; };
 		B26536A1FB0466EB690B1B20 /* TuistBundle+NidThirdPartyLoginSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5622E9C93B7D397AE42453C4 /* TuistBundle+NidThirdPartyLoginSample.swift */; };
+		B8BAC564DE50EF3BE224E7CC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9B4BE7EC12360236018C23D2 /* Localizable.xcstrings */; };
+		B9C176697F88EBBB3987982C /* Stored.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10DFC8C1A6B028799D533F01 /* Stored.swift */; };
 		BA177EF5F461C95E4EA35917 /* TokenRepositoryKeychainErrorTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 801C7A0CED58989BB3C3E685 /* TokenRepositoryKeychainErrorTest.swift */; };
 		BCA8DF33E9690AD7E84F9607 /* NidSDKVersionTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F52364ACA2FF3BC57716B25 /* NidSDKVersionTest.swift */; };
 		BD20DEA000A67A6371D4EECF /* RequestFactoryTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E44730736B313D4028C421D /* RequestFactoryTest.swift */; };
 		BE51C23434F3BAC2DA7732C0 /* TuistAssets+NidThirdPartyLoginSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9336418852D2F27B7A805330 /* TuistAssets+NidThirdPartyLoginSample.swift */; };
 		C161B880DF6420B21F8AF96E /* MockURLSessionDataTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBF8458E0E78E190BE27637 /* MockURLSessionDataTask.swift */; };
 		C7C942B9943C2D3E8F697D4E /* NidThirdPartyLogin.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53A98E250188940E00A2571C /* NidThirdPartyLogin.framework */; };
-		D0D674C4E738AE611232CB61 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CD5B42ED695D85FE1C75207 /* MainViewController.swift */; };
+		CAD62DEA161FE95C8E8C116F /* AppLocale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56839CAF32C10C834276E5CB /* AppLocale.swift */; };
 		D2437C4B5106EE3E0D45CF89 /* TuistAssets+NidThirdPartyLoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3383A9C3A1E4E0C418863C7C /* TuistAssets+NidThirdPartyLoginTests.swift */; };
-		D69A7B17A785237B8C7E6956 /* DefaultButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74FF2968AAB6C6B9155E84F /* DefaultButton.swift */; };
 		D849F883B166C66DA5ADD210 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DD38CA2DB1B9FE60FE7506F /* AppDelegate.swift */; };
 		D8BA08D9B8AA21E894A6214D /* WebAuthCodeRepositoryTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ADF3D2F56B75112E7FF48B2 /* WebAuthCodeRepositoryTest.swift */; };
-		D91C5D3FC2C8FC4552BC58A3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB33600EB97EBCCF7E1DE11 /* AppDelegate.swift */; };
-		E06B41B2A0AA90CC8DB84440 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3964539DC31B3A2E5E41CD /* MainView.swift */; };
+		DE9C27A10F8A992173B07957 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9B4BE7EC12360236018C23D2 /* Localizable.xcstrings */; };
 		E2A4824BB61ADA2B6D57CDA8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1F5B4CE42406F7998CA4767B /* Assets.xcassets */; };
+		E4BEFC1F242AF9F27D0AA176 /* IDTokenNonceVerificationTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A24A94B577D9BF178C7A2387 /* IDTokenNonceVerificationTest.swift */; };
 		E54FC4077616BB72D92D9B3F /* MockClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3537191142CFA14A4D765769 /* MockClasses.swift */; };
+		E6A4D502477AA22B58FF32E0 /* AppLoginVersionInvalidTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B97B3197336AB0805C0FD57 /* AppLoginVersionInvalidTest.swift */; };
 		E818E82CFC2A7132C572ED14 /* AppAuthCodeRepositoryTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0C811A2DF6B95CA02C786B /* AppAuthCodeRepositoryTest.swift */; };
+		E9DAAC713782CC017DFB46BB /* ActionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13645CFE16230732EC384B7E /* ActionRow.swift */; };
 		E9F81B6A15C16271B9960DAB /* NidThirdPartyLogin.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 53A98E250188940E00A2571C /* NidThirdPartyLogin.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		EC9627D25A56566002DAC0F5 /* KeychainServiceTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4559E2AAB2B9D902CD11A15 /* KeychainServiceTest.swift */; };
+		EEE999CB3528E25E270F37FC /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB490DFD828E2D92E1AFD12 /* DesignTokens.swift */; };
+		F7C8C8577C0ECBDFA62126A2 /* CallbackMethodTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67DC5171E3D9E3DFF4D5F4EF /* CallbackMethodTest.swift */; };
+		F92490A5C3D51D47803A6AED /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A005373DAF2B16C685A9A2A /* SettingsView.swift */; };
+		F926B138E80990D92D96A7BA /* AccountCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D583C85399C95E048D3DB9 /* AccountCard.swift */; };
 		FC05BEB9B2811BABA1AC77B1 /* NidThirdPartyLogin.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53A98E250188940E00A2571C /* NidThirdPartyLogin.framework */; };
 		FCD91659D676BD0C0058F69D /* TuistBundle+NidThirdPartyLoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DBD45F7502C7173E48A0D9D /* TuistBundle+NidThirdPartyLoginTests.swift */; };
-		FD43D536C0101C742CDC2AAB /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDAE42A06E279F06ED46D9AE /* SceneDelegate.swift */; };
+		FD01004059D509BCD221379B /* ActionOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC1BDB1D98DCA3266148297 /* ActionOutput.swift */; };
+		FDD715A79FDE3859C7CAC95B /* StoredValueSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFCA893EDC1259E33C59E7E /* StoredValueSection.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -110,60 +134,82 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0350D2448DD7AF6E3D242ED9 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		060F1EFBBF137C8F64C41BD9 /* NidThirdPartyLoginTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "NidThirdPartyLoginTests-Info.plist"; sourceTree = "<group>"; };
+		077188517DDAA6A364F9D2C7 /* SampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleApp.swift; sourceTree = "<group>"; };
+		097AF924A1D4DB2090CAD430 /* IDTokenTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDTokenTest.swift; sourceTree = "<group>"; };
 		0BF378006C834AAE647FB646 /* NidCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = NidCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		10DFC8C1A6B028799D533F01 /* Stored.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stored.swift; sourceTree = "<group>"; };
+		13645CFE16230732EC384B7E /* ActionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionRow.swift; sourceTree = "<group>"; };
 		17A0887BC67E402474E4C027 /* NidThirdPartyLoginSample-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "NidThirdPartyLoginSample-Info.plist"; sourceTree = "<group>"; };
 		1ADF3D2F56B75112E7FF48B2 /* WebAuthCodeRepositoryTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebAuthCodeRepositoryTest.swift; sourceTree = "<group>"; };
 		1F5B4CE42406F7998CA4767B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		23B51CB586BB8A1A7A25507A /* NidClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NidClient.swift; sourceTree = "<group>"; };
 		2DD38CA2DB1B9FE60FE7506F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		2DFCA893EDC1259E33C59E7E /* StoredValueSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredValueSection.swift; sourceTree = "<group>"; };
 		327B69971955DC870AC5F9F7 /* HTTPHeadersTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPHeadersTest.swift; sourceTree = "<group>"; };
 		3383A9C3A1E4E0C418863C7C /* TuistAssets+NidThirdPartyLoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistAssets+NidThirdPartyLoginTests.swift"; sourceTree = "<group>"; };
+		34B8788CF3E3D1ECDEE98E1C /* LoginProcessPKCETest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginProcessPKCETest.swift; sourceTree = "<group>"; };
 		3537191142CFA14A4D765769 /* MockClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockClasses.swift; sourceTree = "<group>"; };
-		395403AD1BC24DDE283D9049 /* SegmentedControlCellTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentedControlCellTableViewCell.swift; sourceTree = "<group>"; };
 		39F7F569BB528D3E9BA2E6D0 /* NidError+.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NidError+.swift"; sourceTree = "<group>"; };
 		3A0C811A2DF6B95CA02C786B /* AppAuthCodeRepositoryTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAuthCodeRepositoryTest.swift; sourceTree = "<group>"; };
 		44A6F66FB5B364F97353B6E7 /* TuistBundle+TestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistBundle+TestApp.swift"; sourceTree = "<group>"; };
 		44BDE1921B3C632C3ACAE1BA /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		44C128A47B3EC766958CCC51 /* LoginRepositoryTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginRepositoryTest.swift; sourceTree = "<group>"; };
+		4A005373DAF2B16C685A9A2A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4CC1BDB1D98DCA3266148297 /* ActionOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionOutput.swift; sourceTree = "<group>"; };
 		53A98E250188940E00A2571C /* NidThirdPartyLogin.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = NidThirdPartyLogin.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5622E9C93B7D397AE42453C4 /* TuistBundle+NidThirdPartyLoginSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistBundle+NidThirdPartyLoginSample.swift"; sourceTree = "<group>"; };
-		5912D7BA412742C6E0D5B967 /* ClientConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientConfiguration.swift; sourceTree = "<group>"; };
-		62ED880BF863AC1DA599A7D1 /* DetailTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailTableViewCell.swift; sourceTree = "<group>"; };
+		56839CAF32C10C834276E5CB /* AppLocale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocale.swift; sourceTree = "<group>"; };
+		6114AC27F2408408FFDB6EB8 /* SharedRows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedRows.swift; sourceTree = "<group>"; };
 		65F1DEBD056FDF3193E3A6B1 /* SystemInfoTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemInfoTest.swift; sourceTree = "<group>"; };
-		6BB33600EB97EBCCF7E1DE11 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		6C3964539DC31B3A2E5E41CD /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
-		6CD5B42ED695D85FE1C75207 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		67DC5171E3D9E3DFF4D5F4EF /* CallbackMethodTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallbackMethodTest.swift; sourceTree = "<group>"; };
 		6E8AF5C1876A69C0238319AD /* AccessTokenVerificationRepositoryTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessTokenVerificationRepositoryTest.swift; sourceTree = "<group>"; };
 		6FACE0B24E899E2316A99A07 /* AppAuthCodeRequestTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAuthCodeRequestTest.swift; sourceTree = "<group>"; };
 		801C7A0CED58989BB3C3E685 /* TokenRepositoryKeychainErrorTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenRepositoryKeychainErrorTest.swift; sourceTree = "<group>"; };
+		813F6710E6AFD013A65B3964 /* AppLoginCallbackURLTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLoginCallbackURLTest.swift; sourceTree = "<group>"; };
+		8336EDF7CCDBB15D8E903176 /* WebLoginOIDCTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebLoginOIDCTest.swift; sourceTree = "<group>"; };
+		8A5F8F952C7F5BA2C868C464 /* AppLoginStateTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLoginStateTest.swift; sourceTree = "<group>"; };
+		8B97B3197336AB0805C0FD57 /* AppLoginVersionInvalidTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLoginVersionInvalidTest.swift; sourceTree = "<group>"; };
 		8F52364ACA2FF3BC57716B25 /* NidSDKVersionTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NidSDKVersionTest.swift; sourceTree = "<group>"; };
 		91CBB0A0EBF458964426B460 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		92B724A61F5A5DEF436F47F2 /* StateVerificationTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateVerificationTest.swift; sourceTree = "<group>"; };
 		9336418852D2F27B7A805330 /* TuistAssets+NidThirdPartyLoginSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistAssets+NidThirdPartyLoginSample.swift"; sourceTree = "<group>"; };
+		972468D453509CA7C6942309 /* IDTokenFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDTokenFixture.swift; sourceTree = "<group>"; };
+		9824D579305E602E54BCD967 /* OutcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutcomeView.swift; sourceTree = "<group>"; };
 		991EDFA2CCF6D3A2F15A963D /* TestHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestHelper.swift; sourceTree = "<group>"; };
-		9ABFA9EFE4F2521D43911B87 /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		9B4BE7EC12360236018C23D2 /* Localizable.xcstrings */ = {isa = PBXFileReference; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		9C528D50E52DAE6D470BA89B /* IDTokenVerifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDTokenVerifier.swift; sourceTree = "<group>"; };
 		9DBD45F7502C7173E48A0D9D /* TuistBundle+NidThirdPartyLoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistBundle+NidThirdPartyLoginTests.swift"; sourceTree = "<group>"; };
 		9E44730736B313D4028C421D /* RequestFactoryTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestFactoryTest.swift; sourceTree = "<group>"; };
+		A0A9F5275AFAA3EEDA93472B /* DemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoView.swift; sourceTree = "<group>"; };
+		A24A94B577D9BF178C7A2387 /* IDTokenNonceVerificationTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDTokenNonceVerificationTest.swift; sourceTree = "<group>"; };
+		A5EBDA8BB028138F39A176C1 /* ClientConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientConfiguration.swift; sourceTree = "<group>"; };
+		B19D1E6F5531B6977497433C /* WebAuthCodeRequestTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebAuthCodeRequestTest.swift; sourceTree = "<group>"; };
 		B3F09EADDFF559A643B14FD9 /* NidLoggerTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NidLoggerTest.swift; sourceTree = "<group>"; };
 		B4559E2AAB2B9D902CD11A15 /* KeychainServiceTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainServiceTest.swift; sourceTree = "<group>"; };
-		B74FF2968AAB6C6B9155E84F /* DefaultButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultButton.swift; sourceTree = "<group>"; };
+		B5F4690811A599F8422F9A5A /* AppLoginOIDCTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLoginOIDCTest.swift; sourceTree = "<group>"; };
+		BAB9C373E3DBBBEB31012022 /* LegacyRefreshTokenRemovalTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyRefreshTokenRemovalTest.swift; sourceTree = "<group>"; };
 		BCC95F373C38C6563444FFD3 /* TestApp-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "TestApp-Info.plist"; sourceTree = "<group>"; };
 		BD950A08721F66B29DECA910 /* NidThirdPartyLoginTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NidThirdPartyLoginTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1B1B0ED5225665BDAF771BC /* AuthorizationCodeResultTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationCodeResultTest.swift; sourceTree = "<group>"; };
 		C66005E8DDE86CCA94779F38 /* TokenRepositoryTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenRepositoryTest.swift; sourceTree = "<group>"; };
-		C7DEACE798CD7D06CACDA2F5 /* SectionHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeaderView.swift; sourceTree = "<group>"; };
+		C7908AC856DD05ACCD9A4529 /* SampleAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleAction.swift; sourceTree = "<group>"; };
+		CD861BF4457002B256311237 /* AppLoginCancelCallbackTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLoginCancelCallbackTest.swift; sourceTree = "<group>"; };
 		CDA7832FF3DE8860F80AA802 /* NidThirdPartyLoginSample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NidThirdPartyLoginSample.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CDAE42A06E279F06ED46D9AE /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		D286B208DEECDC617010AE54 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
-		D48AA664285737A03E08D4BE /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
+		D678BF1B23CF02C05294FB34 /* IssueAccessTokenRequestTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IssueAccessTokenRequestTest.swift; sourceTree = "<group>"; };
+		D8D583C85399C95E048D3DB9 /* AccountCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountCard.swift; sourceTree = "<group>"; };
 		DBA7C0A5FED937D57597CDE3 /* TuistAssets+TestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistAssets+TestApp.swift"; sourceTree = "<group>"; };
 		DBBF8458E0E78E190BE27637 /* MockURLSessionDataTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockURLSessionDataTask.swift; sourceTree = "<group>"; };
 		DCD2614B962A459DF277F28F /* PercentEncodingTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PercentEncodingTest.swift; sourceTree = "<group>"; };
 		DF7D170B097DA5BE5A680D48 /* TestApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TestApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E09AE23342D03139CDCC35CC /* DemoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoViewModel.swift; sourceTree = "<group>"; };
 		E848A2D6C92FEBCFCC31A19C /* AppLoginConnectionLostTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLoginConnectionLostTest.swift; sourceTree = "<group>"; };
-		EB64D599CBFA25481EC4E7FA /* UIViewController+.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+.swift"; sourceTree = "<group>"; };
+		ECE10F5168B2254D6DCE8AC3 /* PKCEGeneratorTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKCEGeneratorTest.swift; sourceTree = "<group>"; };
 		FB3B9FF545BE0718C39ADCAA /* DefaultNetworkTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultNetworkTest.swift; sourceTree = "<group>"; };
+		FBB490DFD828E2D92E1AFD12 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
 		FD51A2A73746471B9AD859A6 /* AccessTokenTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessTokenTest.swift; sourceTree = "<group>"; };
-		FF090A11DFE39AB748045EF2 /* TitleTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleTableViewCell.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -206,13 +252,25 @@
 		1B96C0DE958BA43CD2FCC60C /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				B5E3E98A4DFFEE44BCACB48C /* Cells */,
-				B74FF2968AAB6C6B9155E84F /* DefaultButton.swift */,
-				D48AA664285737A03E08D4BE /* HeaderView.swift */,
-				6C3964539DC31B3A2E5E41CD /* MainView.swift */,
-				C7DEACE798CD7D06CACDA2F5 /* SectionHeaderView.swift */,
+				D8D583C85399C95E048D3DB9 /* AccountCard.swift */,
+				13645CFE16230732EC384B7E /* ActionRow.swift */,
+				A0A9F5275AFAA3EEDA93472B /* DemoView.swift */,
+				FBB490DFD828E2D92E1AFD12 /* DesignTokens.swift */,
+				9824D579305E602E54BCD967 /* OutcomeView.swift */,
+				4A005373DAF2B16C685A9A2A /* SettingsView.swift */,
+				6114AC27F2408408FFDB6EB8 /* SharedRows.swift */,
+				2DFCA893EDC1259E33C59E7E /* StoredValueSection.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		3061DE44A14EB456155292CB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A5EBDA8BB028138F39A176C1 /* ClientConfiguration.swift */,
+				077188517DDAA6A364F9D2C7 /* SampleApp.swift */,
+			);
+			path = App;
 			sourceTree = "<group>";
 		};
 		32436171C9F8E20CB93B03EC /* Tests */ = {
@@ -223,11 +281,24 @@
 				7BABF0E586CE9773C3D8A9A4 /* NidCore */,
 				F41B1396EC0C6955512F117C /* Repositories */,
 				6FACE0B24E899E2316A99A07 /* AppAuthCodeRequestTest.swift */,
+				813F6710E6AFD013A65B3964 /* AppLoginCallbackURLTest.swift */,
+				CD861BF4457002B256311237 /* AppLoginCancelCallbackTest.swift */,
+				B5F4690811A599F8422F9A5A /* AppLoginOIDCTest.swift */,
+				8A5F8F952C7F5BA2C868C464 /* AppLoginStateTest.swift */,
+				8B97B3197336AB0805C0FD57 /* AppLoginVersionInvalidTest.swift */,
+				C1B1B0ED5225665BDAF771BC /* AuthorizationCodeResultTest.swift */,
+				67DC5171E3D9E3DFF4D5F4EF /* CallbackMethodTest.swift */,
+				A24A94B577D9BF178C7A2387 /* IDTokenNonceVerificationTest.swift */,
+				D678BF1B23CF02C05294FB34 /* IssueAccessTokenRequestTest.swift */,
 				B4559E2AAB2B9D902CD11A15 /* KeychainServiceTest.swift */,
+				34B8788CF3E3D1ECDEE98E1C /* LoginProcessPKCETest.swift */,
 				DCD2614B962A459DF277F28F /* PercentEncodingTest.swift */,
+				ECE10F5168B2254D6DCE8AC3 /* PKCEGeneratorTest.swift */,
 				92B724A61F5A5DEF436F47F2 /* StateVerificationTest.swift */,
 				65F1DEBD056FDF3193E3A6B1 /* SystemInfoTest.swift */,
 				801C7A0CED58989BB3C3E685 /* TokenRepositoryKeychainErrorTest.swift */,
+				B19D1E6F5531B6977497433C /* WebAuthCodeRequestTest.swift */,
+				8336EDF7CCDBB15D8E903176 /* WebLoginOIDCTest.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -235,13 +306,9 @@
 		45E1D0CE2528C562267F510E /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				E36260A0436B5D70C726A4DF /* Toast */,
+				3061DE44A14EB456155292CB /* App */,
+				BE47184273F3484418BD055B /* Model */,
 				1B96C0DE958BA43CD2FCC60C /* Views */,
-				6BB33600EB97EBCCF7E1DE11 /* AppDelegate.swift */,
-				5912D7BA412742C6E0D5B967 /* ClientConfiguration.swift */,
-				6CD5B42ED695D85FE1C75207 /* MainViewController.swift */,
-				9ABFA9EFE4F2521D43911B87 /* MainViewModel.swift */,
-				CDAE42A06E279F06ED46D9AE /* SceneDelegate.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -280,6 +347,7 @@
 			isa = PBXGroup;
 			children = (
 				FD51A2A73746471B9AD859A6 /* AccessTokenTest.swift */,
+				097AF924A1D4DB2090CAD430 /* IDTokenTest.swift */,
 				B3F09EADDFF559A643B14FD9 /* NidLoggerTest.swift */,
 				8F52364ACA2FF3BC57716B25 /* NidSDKVersionTest.swift */,
 			);
@@ -298,6 +366,7 @@
 		9C2199EB0FE145D1B8D1B4AC /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				972468D453509CA7C6942309 /* IDTokenFixture.swift */,
 				3537191142CFA14A4D765769 /* MockClasses.swift */,
 				39F7F569BB528D3E9BA2E6D0 /* NidError+.swift */,
 				991EDFA2CCF6D3A2F15A963D /* TestHelper.swift */,
@@ -309,6 +378,7 @@
 			isa = PBXGroup;
 			children = (
 				1F5B4CE42406F7998CA4767B /* Assets.xcassets */,
+				9B4BE7EC12360236018C23D2 /* Localizable.xcstrings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -338,16 +408,6 @@
 			name = Project;
 			sourceTree = "<group>";
 		};
-		B5E3E98A4DFFEE44BCACB48C /* Cells */ = {
-			isa = PBXGroup;
-			children = (
-				62ED880BF863AC1DA599A7D1 /* DetailTableViewCell.swift */,
-				395403AD1BC24DDE283D9049 /* SegmentedControlCellTableViewCell.swift */,
-				FF090A11DFE39AB748045EF2 /* TitleTableViewCell.swift */,
-			);
-			path = Cells;
-			sourceTree = "<group>";
-		};
 		BA3F9BFB5F080CD1A9519901 = {
 			isa = PBXGroup;
 			children = (
@@ -356,12 +416,19 @@
 			);
 			sourceTree = "<group>";
 		};
-		E36260A0436B5D70C726A4DF /* Toast */ = {
+		BE47184273F3484418BD055B /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				EB64D599CBFA25481EC4E7FA /* UIViewController+.swift */,
+				4CC1BDB1D98DCA3266148297 /* ActionOutput.swift */,
+				56839CAF32C10C834276E5CB /* AppLocale.swift */,
+				0350D2448DD7AF6E3D242ED9 /* AppSettings.swift */,
+				E09AE23342D03139CDCC35CC /* DemoViewModel.swift */,
+				9C528D50E52DAE6D470BA89B /* IDTokenVerifier.swift */,
+				23B51CB586BB8A1A7A25507A /* NidClient.swift */,
+				C7908AC856DD05ACCD9A4529 /* SampleAction.swift */,
+				10DFC8C1A6B028799D533F01 /* Stored.swift */,
 			);
-			path = Toast;
+			path = Model;
 			sourceTree = "<group>";
 		};
 		F41B1396EC0C6955512F117C /* Repositories */ = {
@@ -370,6 +437,7 @@
 				6E8AF5C1876A69C0238319AD /* AccessTokenVerificationRepositoryTest.swift */,
 				3A0C811A2DF6B95CA02C786B /* AppAuthCodeRepositoryTest.swift */,
 				E848A2D6C92FEBCFCC31A19C /* AppLoginConnectionLostTest.swift */,
+				BAB9C373E3DBBBEB31012022 /* LegacyRefreshTokenRemovalTest.swift */,
 				44C128A47B3EC766958CCC51 /* LoginRepositoryTest.swift */,
 				C66005E8DDE86CCA94779F38 /* TokenRepositoryTest.swift */,
 				1ADF3D2F56B75112E7FF48B2 /* WebAuthCodeRepositoryTest.swift */,
@@ -493,6 +561,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E2A4824BB61ADA2B6D57CDA8 /* Assets.xcassets in Resources */,
+				DE9C27A10F8A992173B07957 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -501,6 +570,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				86DFCE04CB8B0DFCD1E3B20F /* Assets.xcassets in Resources */,
+				5F8583E291EE57C0A23701A1 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -509,6 +579,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				17383BB05E3101DF08BB2B1F /* Assets.xcassets in Resources */,
+				B8BAC564DE50EF3BE224E7CC /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -521,19 +592,24 @@
 			files = (
 				BE51C23434F3BAC2DA7732C0 /* TuistAssets+NidThirdPartyLoginSample.swift in Sources */,
 				B26536A1FB0466EB690B1B20 /* TuistBundle+NidThirdPartyLoginSample.swift in Sources */,
-				D91C5D3FC2C8FC4552BC58A3 /* AppDelegate.swift in Sources */,
-				890DCEC3C528A2D7D7A4A2B9 /* ClientConfiguration.swift in Sources */,
-				D0D674C4E738AE611232CB61 /* MainViewController.swift in Sources */,
-				671375378F0341C73C6E25A0 /* MainViewModel.swift in Sources */,
-				FD43D536C0101C742CDC2AAB /* SceneDelegate.swift in Sources */,
-				699E51698FDB9D37E719B7D0 /* UIViewController+.swift in Sources */,
-				1FF3B6929F06C3AF638F6022 /* DetailTableViewCell.swift in Sources */,
-				436438F92A72D0D124BCBEFB /* SegmentedControlCellTableViewCell.swift in Sources */,
-				A02F91DD5837479D54B38355 /* TitleTableViewCell.swift in Sources */,
-				D69A7B17A785237B8C7E6956 /* DefaultButton.swift in Sources */,
-				79C5EBAFCBF0491C35835B59 /* HeaderView.swift in Sources */,
-				E06B41B2A0AA90CC8DB84440 /* MainView.swift in Sources */,
-				531A3102CD4620D6D3AC30D9 /* SectionHeaderView.swift in Sources */,
+				5FDA96D0921CAC70DEB4D9D5 /* ClientConfiguration.swift in Sources */,
+				902CF4D6B3CDCB42E42A9A78 /* SampleApp.swift in Sources */,
+				FD01004059D509BCD221379B /* ActionOutput.swift in Sources */,
+				CAD62DEA161FE95C8E8C116F /* AppLocale.swift in Sources */,
+				A57813EFB6E7DE0581C0FAFD /* AppSettings.swift in Sources */,
+				5A4B4934182632873190AA02 /* DemoViewModel.swift in Sources */,
+				0E14CBC7DD3E039CE2E78383 /* IDTokenVerifier.swift in Sources */,
+				1AF1E0C3A179149E3F3322D2 /* NidClient.swift in Sources */,
+				6B5471E693C4C583A3B56AAE /* SampleAction.swift in Sources */,
+				B9C176697F88EBBB3987982C /* Stored.swift in Sources */,
+				F926B138E80990D92D96A7BA /* AccountCard.swift in Sources */,
+				E9DAAC713782CC017DFB46BB /* ActionRow.swift in Sources */,
+				9032328A56AED58C96BA22F6 /* DemoView.swift in Sources */,
+				EEE999CB3528E25E270F37FC /* DesignTokens.swift in Sources */,
+				7A27919156F84D144CE93301 /* OutcomeView.swift in Sources */,
+				F92490A5C3D51D47803A6AED /* SettingsView.swift in Sources */,
+				40A2F9EE577CA51EFBC11D11 /* SharedRows.swift in Sources */,
+				FDD715A79FDE3859C7CAC95B /* StoredValueSection.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -544,27 +620,43 @@
 				D2437C4B5106EE3E0D45CF89 /* TuistAssets+NidThirdPartyLoginTests.swift in Sources */,
 				FCD91659D676BD0C0058F69D /* TuistBundle+NidThirdPartyLoginTests.swift in Sources */,
 				71EAE71E7370C91F9DA872A9 /* AppAuthCodeRequestTest.swift in Sources */,
+				62EDB87CA12A20CE4E6D1D2E /* AppLoginCallbackURLTest.swift in Sources */,
+				1982F626953DF112623EB16B /* AppLoginCancelCallbackTest.swift in Sources */,
+				3BD4242F9FE356FAE42DAA9C /* AppLoginOIDCTest.swift in Sources */,
+				16055BB540C39BF6167F7C62 /* AppLoginStateTest.swift in Sources */,
+				E6A4D502477AA22B58FF32E0 /* AppLoginVersionInvalidTest.swift in Sources */,
+				3A4DECB8DAA4B415AD4A3AEA /* AuthorizationCodeResultTest.swift in Sources */,
+				F7C8C8577C0ECBDFA62126A2 /* CallbackMethodTest.swift in Sources */,
+				1E503ECDDC8249C54582A64D /* IDTokenFixture.swift in Sources */,
 				E54FC4077616BB72D92D9B3F /* MockClasses.swift in Sources */,
 				3018F36B26DF7DF6FCDD0D5D /* NidError+.swift in Sources */,
 				79308AFC4B455147241AA571 /* TestHelper.swift in Sources */,
+				E4BEFC1F242AF9F27D0AA176 /* IDTokenNonceVerificationTest.swift in Sources */,
+				AF1D7DAE99BD8D6E3987E7DF /* IssueAccessTokenRequestTest.swift in Sources */,
 				EC9627D25A56566002DAC0F5 /* KeychainServiceTest.swift in Sources */,
+				A52D3532BA5D50C25F324F99 /* LoginProcessPKCETest.swift in Sources */,
 				58D9B27C1DCD8C64697D3268 /* DefaultNetworkTest.swift in Sources */,
 				80BCF847CE43B2D069062185 /* HTTPHeadersTest.swift in Sources */,
 				C161B880DF6420B21F8AF96E /* MockURLSessionDataTask.swift in Sources */,
 				BD20DEA000A67A6371D4EECF /* RequestFactoryTest.swift in Sources */,
 				95881707DA1ED150541A71FF /* AccessTokenTest.swift in Sources */,
+				3FF8FA28B1D4AEE3ADE9A9F9 /* IDTokenTest.swift in Sources */,
 				2AC5EFCB67F0A849FC5DDB60 /* NidLoggerTest.swift in Sources */,
 				BCA8DF33E9690AD7E84F9607 /* NidSDKVersionTest.swift in Sources */,
+				72BEB89702AFD1B9D3072CCF /* PKCEGeneratorTest.swift in Sources */,
 				489DD308A67E866A2DE551FB /* PercentEncodingTest.swift in Sources */,
 				1C23D1B576E89184C4FDBB15 /* AccessTokenVerificationRepositoryTest.swift in Sources */,
 				E818E82CFC2A7132C572ED14 /* AppAuthCodeRepositoryTest.swift in Sources */,
 				40B0C752DA0FC7D3070AD6A1 /* AppLoginConnectionLostTest.swift in Sources */,
+				A7EAD3760C9A995078DC66ED /* LegacyRefreshTokenRemovalTest.swift in Sources */,
 				B177558F9AF9D0539747DE24 /* LoginRepositoryTest.swift in Sources */,
 				6A189AE8E502C2EF2D1D9A0A /* TokenRepositoryTest.swift in Sources */,
 				D8BA08D9B8AA21E894A6214D /* WebAuthCodeRepositoryTest.swift in Sources */,
 				73A786BACA0D880FD2577018 /* StateVerificationTest.swift in Sources */,
 				29D0BF85B2FBD33701E11FAB /* SystemInfoTest.swift in Sources */,
 				BA177EF5F461C95E4EA35917 /* TokenRepositoryKeychainErrorTest.swift in Sources */,
+				782D4610206013EBB91CC2A0 /* WebAuthCodeRequestTest.swift in Sources */,
+				7B0016F11CFD12F6A0A8DD26 /* WebLoginOIDCTest.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -686,6 +778,7 @@
 			baseConfigurationReference = 44BDE1921B3C632C3ACAE1BA /* Debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
 				DEVELOPMENT_TEAM = U6VV7FMD97;
@@ -832,6 +925,8 @@
 			baseConfigurationReference = D286B208DEECDC617010AE54 /* Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
 				DEVELOPMENT_TEAM = U6VV7FMD97;

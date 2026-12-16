@@ -8,6 +8,6 @@
 
 import NidCore
 
-public protocol AccessTokenVerificationRepository {
+package protocol AccessTokenVerificationRepository {
     func verify(_ accessToken: String, callback: @escaping (Result<Bool, NidError>) -> Void)
 }

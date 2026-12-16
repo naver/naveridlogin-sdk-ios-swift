@@ -8,23 +8,23 @@
 
 import Foundation
 
-public enum HTTPMethod: String, Encodable {
+package enum HTTPMethod: String, Encodable {
     case get = "GET"
     case post = "POST"
 }
 
-public enum ContentType: String {
+package enum ContentType: String {
     case formUrlEncoded = "application/x-www-form-urlencoded; charset=utf-8"
     case json = "application/json"
 }
 
-public enum TokenType: String {
+package enum TokenType: String {
     case bearer = "Bearer"
 }
 
-public typealias Parameters = [String: AnyHashable]
+package typealias Parameters = [String: AnyHashable]
 
-public protocol Request: Hashable {
+package protocol Request: Hashable {
     associatedtype Response: Decodable
 
     var baseUrl: URL { get }

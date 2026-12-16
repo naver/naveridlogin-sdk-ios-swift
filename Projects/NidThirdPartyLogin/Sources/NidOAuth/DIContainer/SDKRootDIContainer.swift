@@ -26,10 +26,6 @@ final class SDKRootDIContainer {
         )
     }()
 
-    lazy var bundleDataSource: BundleDataSource = {
-        return DefaultBundleDataSource()
-    }()
-
     lazy var systemInfo: SystemInfo = {
         return SystemInfo()
     }()
@@ -39,7 +35,6 @@ final class SDKRootDIContainer {
             authenticationService: webAuthenticationService,
             network: network,
             localStorage: localStorage,
-            bundleDataSource: bundleDataSource,
             systemInfo: systemInfo
         )
         return OAuthDIContainer(dependencies: dependencies)

@@ -10,7 +10,7 @@ import UIKit
 import NidCore
 import AuthenticationServices
 
-public protocol WebAuthenticationService {
+package protocol WebAuthenticationService {
     func authenticate(
         url: URL,
         callbackURLScheme: String,
@@ -19,12 +19,12 @@ public protocol WebAuthenticationService {
         callback: @escaping (Result<URL, WebAuthenticationError>) -> Void)
 }
 
-public enum WebAuthenticationError: Error, CustomStringConvertible {
+package enum WebAuthenticationError: Error, CustomStringConvertible {
     case userCancelled
     case presentationAnchorNotFound
     case undefined(Error?)
 
-    public var description: String {
+    package var description: String {
         switch self {
         case .userCancelled:
             return "User cancelled the authentication process."
@@ -36,13 +36,13 @@ public enum WebAuthenticationError: Error, CustomStringConvertible {
     }
 }
 
-public final class ASAuthenticationService: WebAuthenticationService {
+package final class ASAuthenticationService: WebAuthenticationService {
     private var currentSession: ASWebAuthenticationSession?
     private var presentationContextProvider: ASWebAuthenticationPresentationContextProviding?
 
-    public init() { }
+    package init() { }
 
-    public func authenticate(
+    package func authenticate(
         url: URL,
         callbackURLScheme: String,
         withEphemeralSession: Bool,
